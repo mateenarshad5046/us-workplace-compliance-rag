@@ -1,0 +1,243 @@
+import json
+import math
+import re
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+import httpx
+
+from src.config import (
+    CHUNKS_PATH,
+    EMBEDDINGS_PATH,
+    EMBEDDING_MODEL,
+    GEMINI_API_KEY,
+    MIN_BM25_SCORE,
+    MIN_COSINE_SCORE,
+    TOP_K,
+)
+
+# Preserves CFR numbers like 1910.147 or 1904.39 as single tokens
+TOKEN_RE = re.compile(r"\b\d+(?:\.\d+)+\b|\b[a-z0-9]{2,}\b")
+
+
+def tokenize(text: str) -> list[str]:
+    return TOKEN_RE.findall(text.lower())
+
+
+class BM25Index:
+    def __init__(self, docs: list[list[str]], k1: float = 1.5, b: float = 0.75) -> None:
+        self.k1 = k1
+        self.b = b
+        self.docs = docs
+        self.n_docs = len(docs)
+        self.avgdl = sum(len(d) for d in docs) / max(self.n_docs, 1)
+        self.doc_freqs: list[Counter[str]] = [Counter(d) for d in docs]
+        self.idf: dict[str, float] = {}
+
+        df: Counter[str] = Counter()
+        for freq in self.doc_freqs:
+            for term in freq:
+                df[term] += 1
+
+        for term, count in df.items():
+            self.idf[term] = math.log(1.0 + (self.n_docs - count + 0.5) / (count + 0.5))
+
+    def search(self, query: str, top_n: int = 25) -> list[tuple[int, float]]:
+        q_tokens = tokenize(query)
+        scores: list[tuple[int, float]] = []
+
+        for idx, freq in enumerate(self.doc_freqs):
+            doc_len = len(self.docs[idx])
+            score = 0.0
+            for term in q_tokens:
+                if term not in freq:
+                    continue
+                tf = freq[term]
+                idf = self.idf.get(term, 0.0)
+                denom = tf + self.k1 * (1.0 - self.b + self.b * (doc_len / self.avgdl))
+                score += idf * ((tf * (self.k1 + 1.0)) / denom)
+            if score > 0.0:
+                scores.append((idx, score))
+
+        scores.sort(key=lambda x: x[1], reverse=True)
+        return scores[:top_n]
+
+
+def cosine_similarity(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(y * y for y in b))
+    if norm_a == 0.0 or norm_b == 0.0:
+        return 0.0
+    return dot / (norm_a * norm_b)
+
+
+class HybridRetriever:
+    def __init__(
+        self,
+        chunks_path: Path = CHUNKS_PATH,
+        embeddings_path: Path = EMBEDDINGS_PATH,
+    ) -> None:
+        if not chunks_path.exists():
+            raise FileNotFoundError(
+                f"Chunks file not found at {chunks_path}. Run `python src/ingest.py` first."
+            )
+
+        self.chunks = [
+            json.loads(line)
+            for line in chunks_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.bm25 = BM25Index([tokenize(c["text"]) for c in self.chunks])
+        self.embeddings: list[list[float]] | None = None
+        self.embeddings_path = embeddings_path
+
+        if self.embeddings_path.exists():
+            loaded = json.loads(self.embeddings_path.read_text(encoding="utf-8"))
+            if len(loaded) == len(self.chunks):
+                self.embeddings = loaded
+
+    def _has_valid_api_key(self) -> bool:
+        return bool(GEMINI_API_KEY) and not GEMINI_API_KEY.startswith("your_")
+
+    def build_embeddings(self, batch_size: int = 25, pause_seconds: float = 16.0) -> None:
+        if not self._has_valid_api_key():
+            raise RuntimeError(
+                "Set a valid GEMINI_API_KEY in your .env file before running --index."
+            )
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{EMBEDDING_MODEL}:batchEmbedContents"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY,
+        }
+
+        vectors: list[list[float]] = []
+        if self.embeddings_path.exists():
+            existing = json.loads(self.embeddings_path.read_text(encoding="utf-8"))
+            if len(existing) < len(self.chunks):
+                vectors = existing
+                print(f"Resuming from checkpoint: {len(vectors)}/{len(self.chunks)} chunks already embedded.")
+
+        with httpx.Client(timeout=60.0) as client:
+            for start in range(len(vectors), len(self.chunks), batch_size):
+                batch = self.chunks[start : start + batch_size]
+                payload = {
+                    "requests": [
+                        {
+                            "model": f"models/{EMBEDDING_MODEL}",
+                            "content": {"parts": [{"text": c["text"]}]},
+                            "taskType": "RETRIEVAL_DOCUMENT",
+                        }
+                        for c in batch
+                    ]
+                }
+
+                for attempt in range(1, 6):
+                    resp = client.post(url, headers=headers, json=payload)
+                    if resp.status_code == 429:
+                        wait_s = int(resp.headers.get("Retry-After", 65))
+                        print(f"Rate limit hit (429). Waiting {wait_s}s before retry {attempt}/5...")
+                        time.sleep(wait_s)
+                        continue
+                    resp.raise_for_status()
+                    break
+                else:
+                    raise RuntimeError("Exceeded max retries due to persistent 429 rate limits.")
+
+                for emb in resp.json()["embeddings"]:
+                    vectors.append(emb["values"])
+
+                # Save checkpoint after every batch
+                self.embeddings_path.write_text(json.dumps(vectors), encoding="utf-8")
+                print(f"Embedded {len(vectors)}/{len(self.chunks)} chunks...")
+
+                if len(vectors) < len(self.chunks):
+                    time.sleep(pause_seconds)
+
+        self.embeddings = vectors
+        print(f"Done. Saved all {len(vectors)} embeddings to {self.embeddings_path}")
+
+    def _embed_query(self, query: str) -> list[float]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{EMBEDDING_MODEL}:embedContent"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": GEMINI_API_KEY,
+        }
+        payload = {
+            "model": f"models/{EMBEDDING_MODEL}",
+            "content": {"parts": [{"text": query}]},
+            "taskType": "RETRIEVAL_QUERY",
+        }
+        with httpx.Client(timeout=30.0) as client:
+            resp = client.post(url, headers=headers, json=payload)
+            resp.raise_for_status()
+            return resp.json()["embedding"]["values"]
+
+    def retrieve(self, query: str, top_k: int = TOP_K) -> list[dict]:
+        bm25_hits = self.bm25.search(query, top_n=25)
+        bm25_scores = dict(bm25_hits)
+
+        dense_hits: list[tuple[int, float]] = []
+        dense_scores: dict[int, float] = {}
+
+        if self.embeddings and self._has_valid_api_key():
+            q_vec = self._embed_query(query)
+            scored = [
+                (idx, cosine_similarity(q_vec, vec))
+                for idx, vec in enumerate(self.embeddings)
+            ]
+            scored.sort(key=lambda x: x[1], reverse=True)
+            dense_hits = scored[:25]
+            dense_scores = dict(dense_hits)
+
+        # Reciprocal Rank Fusion (RRF, k=60)
+        rrf: dict[int, float] = {}
+        for rank, (idx, _) in enumerate(bm25_hits, start=1):
+            rrf[idx] = rrf.get(idx, 0.0) + 1.0 / (60 + rank)
+        for rank, (idx, _) in enumerate(dense_hits, start=1):
+            rrf[idx] = rrf.get(idx, 0.0) + 1.0 / (60 + rank)
+
+        ranked_indices = sorted(rrf.keys(), key=lambda idx: rrf[idx], reverse=True)[:top_k]
+
+        results: list[dict] = []
+        for idx in ranked_indices:
+            c_score = dense_scores.get(idx, 0.0)
+            b_score = bm25_scores.get(idx, 0.0)
+
+            # Out-of-scope refusal threshold gate
+            if self.embeddings and c_score < MIN_COSINE_SCORE and b_score < MIN_BM25_SCORE:
+                continue
+            if not self.embeddings and b_score < MIN_BM25_SCORE:
+                continue
+
+            results.append(
+                {
+                    **self.chunks[idx],
+                    "rrf_score": round(rrf[idx], 5),
+                    "dense_score": round(c_score, 4),
+                    "bm25_score": round(b_score, 4),
+                }
+            )
+
+        return results
+
+
+if __name__ == "__main__":
+    retriever = HybridRetriever()
+    if "--index" in sys.argv:
+        retriever.build_embeddings()
+        sys.exit(0)
+
+    sample_query = (
+        " ".join(sys.argv[1:])
+        or "Within how many hours must an employer report a work-related fatality to OSHA?"
+    )
+    hits = retriever.retrieve(sample_query)
+    print(f"Query: {sample_query}\nReturned {len(hits)} grounded chunks:\n")
+    for h in hits:
+        print(
+            f"- {h['citation']} (RRF={h['rrf_score']}, dense={h['dense_score']}, bm25={h['bm25_score']})"
+        )
+        print(f"  {h['text'][:180]}...\n")
