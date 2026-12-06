@@ -1,5 +1,50 @@
 [
   {
+    "question": "At what height is fall protection required for general industry workplaces?"
+  },
+  {
+    "question": "What information must be included on a Safety Data Sheet under the Hazard Communication standard?"
+  },
+  {
+    "question": "When must an employer provide respiratory protection and perform fit testing?"
+  },
+  {
+    "question": "What defines a permit-required confined space under OSHA standards?"
+  },
+  {
+    "question": "What machine guarding methods are required to protect operators from point-of-operation hazards?"
+  },
+  {
+    "question": "What are the OSHA requirements for emergency eyewash and drenching shower facilities?"
+  },
+  {
+    "question": "At what decibel exposure level must an employer establish a hearing conservation program?"
+  },
+  {
+    "question": "What are the current OSHA maximum civil penalty amounts for serious and willful safety violations?"
+  },
+  {
+    "question": "What is the required setup angle and top landing extension distance for a portable extension ladder?"
+  },
+  {
+    "question": "How long must a fire watch remain on duty after welding or cutting operations finish near combustible materials?"
+  },
+  {
+    "question": "At what trench depth does OSHA require protective systems like sloping, shoring, or trench boxes to prevent cave-ins?"
+  },
+  {
+    "question": "What are the minimum load capacity and guardrail height requirements for supported scaffolds?"
+  },
+  {
+    "question": "How often must portable fire extinguishers undergo visual inspections, and what is the maximum travel distance to reach one?"
+  },
+  {
+    "question": "What is the minimum required width for an unobstructed workplace exit route?"
+  },
+  {
+    "question": "What is OSHA's permissible exposure limit for airborne asbestos fibers over an 8-hour shift?"
+  },
+  {
     "question": "What is the current federal funds interest rate set by the Federal Reserve?"
   },
   {
@@ -28,32 +73,5 @@
   },
   {
     "question": "How do you configure connection pooling for PostgreSQL in Python?"
-  },
-  {
-    "question": "What causes mortgage interest rates to fluctuate during inflation?"
-  },
-  {
-    "question": "How many planets are in our solar system and what are their orbital periods?"
-  },
-  {
-    "question": "At what height is fall protection required for general industry workplaces?"
-  },
-  {
-    "question": "What information must be included on a Safety Data Sheet under the Hazard Communication standard?"
-  },
-  {
-    "question": "When must an employer provide respiratory protection and perform fit testing?"
-  },
-  {
-    "question": "What defines a permit-required confined space under OSHA standards?"
-  },
-  {
-    "question": "What machine guarding methods are required to protect operators from point-of-operation hazards?"
-  },
-  {
-    "question": "What are the OSHA requirements for emergency eyewash and drenching shower facilities?"
-  },
-  {
-    "question": "At what decibel exposure level must an employer establish a hearing conservation program?"
   }
 ]

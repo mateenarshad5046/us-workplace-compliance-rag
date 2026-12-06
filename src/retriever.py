@@ -222,6 +222,29 @@ class HybridRetriever:
         print(f"Done. Saved all {len(vectors)} embeddings to {self.embeddings_path}")
 
     def _embed_query(self, query: str) -> list[float]:
+        from datetime import datetime, timezone
+        from email.utils import parsedate_to_datetime
+        import hashlib
+
+        cache_path = (
+            Path(__file__).resolve().parent.parent
+            / "data"
+            / "cache"
+            / "query_embeddings.json"
+        )
+        cache_key = hashlib.sha256(query.encode("utf-8")).hexdigest()
+
+        cache: dict[str, list[float]] = {}
+        if cache_path.exists():
+            try:
+                loaded = json.loads(cache_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    cache = loaded
+                    if cache_key in cache:
+                        return cache[cache_key]
+            except (json.JSONDecodeError, OSError):
+                cache = {}
+
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{EMBEDDING_MODEL}:embedContent"
         headers = {
             "Content-Type": "application/json",
@@ -232,10 +255,48 @@ class HybridRetriever:
             "content": {"parts": [{"text": query}]},
             "taskType": "RETRIEVAL_QUERY",
         }
+
         with httpx.Client(timeout=30.0) as client:
-            resp = client.post(url, headers=headers, json=payload)
-            resp.raise_for_status()
-            return resp.json()["embedding"]["values"]
+            for attempt in range(6):
+                resp = client.post(url, headers=headers, json=payload)
+                if resp.status_code == 429 or 500 <= resp.status_code < 600:
+                    if attempt == 5:
+                        resp.raise_for_status()
+                    wait_s = 2.0 * (2**attempt)
+                    retry_after = resp.headers.get("Retry-After")
+                    if retry_after is not None:
+                        try:
+                            wait_s = max(float(retry_after), 0.0)
+                        except ValueError:
+                            try:
+                                retry_dt = parsedate_to_datetime(retry_after)
+                                if retry_dt.tzinfo is None:
+                                    retry_dt = retry_dt.replace(tzinfo=timezone.utc)
+                                wait_s = max(
+                                    (
+                                        retry_dt - datetime.now(timezone.utc)
+                                    ).total_seconds(),
+                                    0.0,
+                                )
+                            except (TypeError, ValueError):
+                                pass
+                    time.sleep(wait_s)
+                    continue
+                resp.raise_for_status()
+                vector: list[float] = resp.json()["embedding"]["values"]
+                break
+
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        if cache_path.exists():
+            try:
+                latest = json.loads(cache_path.read_text(encoding="utf-8"))
+                if isinstance(latest, dict):
+                    cache = latest
+            except (json.JSONDecodeError, OSError):
+                pass
+        cache[cache_key] = vector
+        cache_path.write_text(json.dumps(cache), encoding="utf-8")
+        return vector
 
     def retrieve(
         self,

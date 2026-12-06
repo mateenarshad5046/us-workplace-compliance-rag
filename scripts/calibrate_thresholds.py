@@ -8,6 +8,14 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.config import MIN_BM25_SCORE, MIN_COSINE_SCORE
+import socket
+_orig_getaddrinfo = socket.getaddrinfo
+def _ipv4_getaddrinfo(*args, **kwargs):
+    res = _orig_getaddrinfo(*args, **kwargs)
+    ipv4 = [r for r in res if r[0] == socket.AF_INET]
+    return ipv4 or res
+socket.getaddrinfo = _ipv4_getaddrinfo
+
 from src.retriever import HybridRetriever
 
 IN_SCOPE_PATH = ROOT_DIR / "tests" / "data" / "in_scope.json"
