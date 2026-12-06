@@ -2,7 +2,7 @@ import time
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from src.config import TOP_K
+from src.config import GENERATION_MODEL, TOP_K
 from src.generator import ComplianceGenerator, ComplianceResponse
 from src.retriever import HybridRetriever
 
@@ -29,6 +29,7 @@ class QueryAPIResponse(ComplianceResponse):
 def health_check() -> dict:
     return {
         "status": "ok",
+        "generation_model": GENERATION_MODEL,
         "indexed_chunks": len(retriever.chunks),
         "dense_index_loaded": retriever.embeddings is not None,
     }
