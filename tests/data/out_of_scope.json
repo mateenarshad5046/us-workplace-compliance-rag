@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What is the current federal funds interest rate set by the Federal Reserve?"
+  },
+  {
+    "question": "How is the federal unemployment tax rate calculated for small businesses?"
+  },
+  {
+    "question": "How many hours of overtime must an employer pay non-exempt employees under the FLSA?"
+  },
+  {
+    "question": "What are the federal income tax filing deadlines for quarterly corporate payments?"
+  },
+  {
+    "question": "What are the HIPAA requirements for reporting a patient medical record breach?"
+  },
+  {
+    "question": "What is the standard conversion rate between miles per hour and kilometers per hour?"
+  },
+  {
+    "question": "How does FMLA determine employee eligibility for unpaid family medical leave?"
+  },
+  {
+    "question": "What internal temperature should poultry reach for food safety when roasting?"
+  },
+  {
+    "question": "What are the SEC financial reporting requirements for publicly traded companies?"
+  },
+  {
+    "question": "How do you configure connection pooling for PostgreSQL in Python?"
+  },
+  {
+    "question": "What causes mortgage interest rates to fluctuate during inflation?"
+  },
+  {
+    "question": "How many planets are in our solar system and what are their orbital periods?"
+  }
+]

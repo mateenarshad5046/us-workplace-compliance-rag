@@ -20,9 +20,71 @@ from src.config import (
 # Preserves CFR numbers like 1910.147 or 1904.39 as single tokens
 TOKEN_RE = re.compile(r"\b\d+(?:\.\d+)+\b|\b[a-z0-9]{2,}\b")
 
+STOPWORDS: frozenset[str] = frozenset(
+    {
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "been",
+        "being",
+        "by",
+        "can",
+        "could",
+        "did",
+        "do",
+        "does",
+        "for",
+        "from",
+        "had",
+        "has",
+        "have",
+        "how",
+        "in",
+        "into",
+        "is",
+        "it",
+        "its",
+        "many",
+        "may",
+        "might",
+        "much",
+        "must",
+        "of",
+        "on",
+        "or",
+        "shall",
+        "should",
+        "that",
+        "the",
+        "their",
+        "there",
+        "these",
+        "they",
+        "this",
+        "those",
+        "to",
+        "was",
+        "were",
+        "what",
+        "when",
+        "where",
+        "which",
+        "who",
+        "whom",
+        "whose",
+        "why",
+        "will",
+        "with",
+        "would",
+    }
+)
+
 
 def tokenize(text: str) -> list[str]:
-    return TOKEN_RE.findall(text.lower())
+    return [tok for tok in TOKEN_RE.findall(text.lower()) if tok not in STOPWORDS]
 
 
 class BM25Index:
@@ -175,22 +237,28 @@ class HybridRetriever:
             resp.raise_for_status()
             return resp.json()["embedding"]["values"]
 
-    def retrieve(self, query: str, top_k: int = TOP_K) -> list[dict]:
+    def retrieve(
+        self,
+        query: str,
+        top_k: int = TOP_K,
+        apply_gate: bool = True,
+    ) -> list[dict]:
         bm25_hits = self.bm25.search(query, top_n=25)
         bm25_scores = dict(bm25_hits)
 
         dense_hits: list[tuple[int, float]] = []
         dense_scores: dict[int, float] = {}
+        has_dense = bool(self.embeddings and self._has_valid_api_key())
 
-        if self.embeddings and self._has_valid_api_key():
+        if has_dense and self.embeddings is not None:
             q_vec = self._embed_query(query)
             scored = [
                 (idx, cosine_similarity(q_vec, vec))
                 for idx, vec in enumerate(self.embeddings)
             ]
+            dense_scores = dict(scored)
             scored.sort(key=lambda x: x[1], reverse=True)
             dense_hits = scored[:25]
-            dense_scores = dict(dense_hits)
 
         # Reciprocal Rank Fusion (RRF, k=60)
         rrf: dict[int, float] = {}
@@ -206,11 +274,13 @@ class HybridRetriever:
             c_score = dense_scores.get(idx, 0.0)
             b_score = bm25_scores.get(idx, 0.0)
 
-            # Out-of-scope refusal threshold gate
-            if self.embeddings and c_score < MIN_COSINE_SCORE and b_score < MIN_BM25_SCORE:
-                continue
-            if not self.embeddings and b_score < MIN_BM25_SCORE:
-                continue
+            # Out-of-scope refusal threshold gate (AND logic when embeddings exist)
+            if apply_gate:
+                if has_dense:
+                    if c_score < MIN_COSINE_SCORE or b_score < MIN_BM25_SCORE:
+                        continue
+                elif b_score < MIN_BM25_SCORE:
+                    continue
 
             results.append(
                 {

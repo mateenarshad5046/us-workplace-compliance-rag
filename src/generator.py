@@ -3,6 +3,7 @@ import random
 import sys
 import time
 import httpx
+import re
 from pydantic import BaseModel, Field
 
 from src.config import GEMINI_API_KEY, GENERATION_MODEL
@@ -48,12 +49,10 @@ RESPONSE_SCHEMA = {
             "items": {
                 "type": "OBJECT",
                 "properties": {
-                    "citation": {"type": "STRING"},
-                    "section_title": {"type": "STRING"},
+                    "source_id": {"type": "INTEGER"},
                     "quote": {"type": "STRING"},
-                    "source_url": {"type": "STRING"},
                 },
-                "required": ["citation", "section_title", "quote", "source_url"],
+                "required": ["source_id", "quote"],
             },
         },
     },
@@ -108,14 +107,42 @@ class ComplianceGenerator:
                 citations=[],
             )
 
-        allowed_citations = {c["citation"]: c for c in retrieved_chunks}
+        quote_translation = str.maketrans({
+            "\u2018": "'",
+            "\u2019": "'",
+            "\u201a": "'",
+            "\u201b": "'",
+            "\u201c": '"',
+            "\u201d": '"',
+            "\u201e": '"',
+            "\u201f": '"',
+        })
+
+        def _norm_quote(text: str) -> str:
+            return re.sub(r"\s+", " ", text.translate(quote_translation)).strip()
+
+        def _norm_cfr(ref: str) -> str:
+            return re.sub(r"\s+", " ", ref.replace("§", " ")).strip()
+
+        cfr_pattern = re.compile(
+            r"\b\d+\s+C\.?F\.?R\.?\s+(?:Part\s+|§\s*)?\d+(?:\.\d+)?(?:\([A-Za-z0-9]+\))*",
+            re.IGNORECASE,
+        )
+
+        chunks_by_id: dict[int, dict] = {
+            i: c for i, c in enumerate(retrieved_chunks, start=1)
+        }
+        allowed_citation_strings: set[str] = {
+            _norm_cfr(c["citation"]) for c in retrieved_chunks
+        }
+
         context_blocks = "\n\n".join(
             f"--- SOURCE {i} ---\n"
             f"Citation: {c['citation']}\n"
             f"Section Title: {c['section_title']}\n"
             f"Source URL: {c['source_url']}\n"
             f"Text: {c['text']}"
-            for i, c in enumerate(retrieved_chunks, start=1)
+            for i, c in chunks_by_id.items()
         )
 
         payload = {
@@ -144,22 +171,58 @@ class ComplianceGenerator:
         raw_json = data["candidates"][0]["content"]["parts"][0]["text"]
         parsed = json.loads(raw_json)
 
-        # Verify every cited CFR exists in the retrieved context
-        verified_citations: list[CitationItem] = []
-        for item in parsed.get("citations", []):
-            cit = item.get("citation", "").strip()
-            if cit in allowed_citations:
-                src = allowed_citations[cit]
-                verified_citations.append(
-                    CitationItem(
-                        citation=cit,
-                        section_title=src["section_title"],
-                        quote=item.get("quote", "").strip(),
-                        source_url=src["source_url"],
-                    )
-                )
+        answer_text = (parsed.get("answer") or "").strip()
+        if not parsed.get("is_answered") or not answer_text:
+            return ComplianceResponse(
+                question=question,
+                is_answered=False,
+                answer=REFUSAL_MESSAGE,
+                citations=[],
+            )
 
-        if not parsed.get("is_answered") or not verified_citations:
+        # Refuse if the answer mentions any CFR reference not present in retrieved chunks
+        referenced_cfrs = cfr_pattern.findall(answer_text)
+        if any(_norm_cfr(ref) not in allowed_citation_strings for ref in referenced_cfrs):
+            return ComplianceResponse(
+                question=question,
+                is_answered=False,
+                answer=REFUSAL_MESSAGE,
+                citations=[],
+            )
+
+        # Verify each citation by 1-based source_id and normalized substring quote match
+        verified_citations: list[CitationItem] = []
+        seen_quotes: set[tuple[int, str]] = set()
+        for item in parsed.get("citations", []):
+            source_id = item.get("source_id")
+            raw_quote = item.get("quote")
+            if (
+                not isinstance(source_id, int)
+                or isinstance(source_id, bool)
+                or source_id not in chunks_by_id
+                or not isinstance(raw_quote, str)
+            ):
+                continue
+
+            norm_quote = _norm_quote(raw_quote)
+            if not norm_quote or (source_id, norm_quote) in seen_quotes:
+                continue
+
+            src = chunks_by_id[source_id]
+            if norm_quote not in _norm_quote(src["text"]):
+                continue
+
+            seen_quotes.add((source_id, norm_quote))
+            verified_citations.append(
+                CitationItem(
+                    citation=src["citation"],
+                    section_title=src["section_title"],
+                    quote=raw_quote.strip(),
+                    source_url=src["source_url"],
+                )
+            )
+
+        if not verified_citations:
             return ComplianceResponse(
                 question=question,
                 is_answered=False,
@@ -170,10 +233,9 @@ class ComplianceGenerator:
         return ComplianceResponse(
             question=question,
             is_answered=True,
-            answer=parsed["answer"].strip(),
+            answer=answer_text,
             citations=verified_citations,
         )
-
 
 if __name__ == "__main__":
     query = (
