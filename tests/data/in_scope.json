@@ -51,9 +51,10 @@
   },
   {
     "question": "If a worker reinjures an old condition on the job, does it have to be a new case for us to be required to record it?",
-    "expected_citation": "29 CFR 1904.4(a)(2)",
+    "expected_citation": "29 CFR 1904.6(b)(2)",
     "expected_keywords": [
-      "new case"
+      "new case",
+      "event or exposure"
     ]
   },
   {
