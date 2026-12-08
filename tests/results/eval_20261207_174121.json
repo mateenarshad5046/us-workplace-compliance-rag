@@ -1,0 +1,1072 @@
+{
+  "timestamp": "20261207_174121",
+  "interrupted": false,
+  "config": {
+    "skip_llm": true,
+    "limit": null,
+    "sleep": 4.0
+  },
+  "summary": {
+    "retrieval_recall_at_5": 0.94,
+    "exact_citation_accuracy": null,
+    "section_accuracy": null,
+    "avg_keyword_coverage": null,
+    "false_refusal_rate_in_scope": null,
+    "refusal_rate_out_of_scope": 1.0,
+    "latency_p50_ms": null,
+    "latency_p95_ms": null,
+    "error_count": 0
+  },
+  "in_scope_results": [
+    {
+      "index": 0,
+      "split": "in_scope",
+      "question": "How quickly do we have to notify OSHA if an employee dies from a work-related incident?",
+      "expected_citation": "29 CFR 1904.39(a)(1)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(a)(1)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(a)(3)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 1,
+      "split": "in_scope",
+      "question": "What is the deadline for reporting an employee's amputation, eye loss, or in-patient hospitalization after a workplace incident?",
+      "expected_citation": "29 CFR 1904.39(a)(2)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(b)(7)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 2,
+      "split": "in_scope",
+      "question": "Can I just leave a voicemail, send an email, or fax the local OSHA Area Office to report a severe injury if the office is closed?",
+      "expected_citation": "29 CFR 1904.39(b)(1)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(1)",
+        "29 CFR 1904.39(a)(3)(i)",
+        "29 CFR 1904.39(b)(5)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(4)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 3,
+      "split": "in_scope",
+      "question": "Do we have to report an employee's hospitalization to OSHA if they were injured in a car crash on a public highway outside of a construction work zone?",
+      "expected_citation": "29 CFR 1904.39(b)(3)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(3)",
+        "29 CFR 1904.39(b)(4)",
+        "29 CFR 1904.39(b)(10)",
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(b)(1)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 4,
+      "split": "in_scope",
+      "question": "If a worker is admitted to the hospital solely for observation or diagnostic tests after an incident, does that need to be reported to OSHA?",
+      "expected_citation": "29 CFR 1904.39(b)(10)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(10)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(9)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(b)(7)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 5,
+      "split": "in_scope",
+      "question": "If a worker reinjures an old condition on the job, does it have to be a new case for us to be required to record it?",
+      "expected_citation": "29 CFR 1904.4(a)(2)",
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.6(b)(3)",
+        "29 CFR 1904.6(a)",
+        "29 CFR 1904.6(b)(2)",
+        "29 CFR 1904.7(b)(4)(v)",
+        "29 CFR 1904.7(b)(4)(x)"
+      ],
+      "recall_at_5": false,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 6,
+      "split": "in_scope",
+      "question": "Besides standard injury rules, what specific types of workplace cases have additional recording criteria?",
+      "expected_citation": "29 CFR 1904.4(b)(1)(iv)",
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.4(b)(1)(iv)",
+        "29 CFR 1904.7(b)(1)",
+        "29 CFR 1904.46(3)",
+        "29 CFR 1904.7(b)(2)",
+        "29 CFR 1904.4(a)(3)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 7,
+      "split": "in_scope",
+      "question": "What tool or guide is provided to help determine the steps for deciding whether a specific workplace injury or illness is recordable?",
+      "expected_citation": "29 CFR 1904.4(b)(2)",
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.4(b)(2)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.29(b)(7)",
+        "29 CFR 1904.7(b)(4)(iv)",
+        "29 CFR 1904.29(b)(3)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 8,
+      "split": "in_scope",
+      "question": "Does the definition of a work environment cover only our physical building, or does it also include off-site locations and work equipment?",
+      "expected_citation": "29 CFR 1904.5(b)(1)",
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(1)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(3)",
+        "29 CFR 1904.46(2)",
+        "29 CFR 1904.5(a)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 9,
+      "split": "in_scope",
+      "question": "When an employee is traveling for business, under what condition is an injury or illness considered work-related?",
+      "expected_citation": "29 CFR 1904.5(b)(6)",
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(6)",
+        "29 CFR 1904.5(b)(7)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(5)",
+        "29 CFR 1904.5(a)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 10,
+      "split": "in_scope",
+      "question": "If a remote employee trips over their family dog at home while rushing to answer a work phone call, is that injury considered work-related?",
+      "expected_citation": "29 CFR 1904.5(b)(7)",
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(7)",
+        "29 CFR 1904.5(b)(6)",
+        "29 CFR 1904.46(3)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(5)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 11,
+      "split": "in_scope",
+      "question": "Is there a maximum cap on the number of days away from work we have to count on the log when a worker is out on extended leave?",
+      "expected_citation": "29 CFR 1904.7(b)(3)(vii)",
+      "expected_section": "1904.7",
+      "retrieved_citations": [
+        "29 CFR 1904.7(b)(3)(vii)",
+        "29 CFR 1904.7(b)(3)",
+        "29 CFR 1904.7(b)(3)(viii)",
+        "29 CFR 1904.7(b)(3)(ix)",
+        "29 CFR 1904.7(b)(3)(iv)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 12,
+      "split": "in_scope",
+      "question": "How often must an employee perform a task for it to count as one of their routine job functions when evaluating work restrictions?",
+      "expected_citation": "29 CFR 1904.7(b)(4)(ii)",
+      "expected_section": "1904.7",
+      "retrieved_citations": [
+        "29 CFR 1904.7(b)(4)(iv)",
+        "29 CFR 1904.7(b)(4)(i)(B)",
+        "29 CFR 1904.7(b)(4)(ii)",
+        "29 CFR 1904.7(b)(4)(i)(A)",
+        "29 CFR 1904.7(b)(4)(xi)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 13,
+      "split": "in_scope",
+      "question": "If a worker gets knocked out on the job for only a few seconds, do we still have to record the incident?",
+      "expected_citation": "29 CFR 1904.7(b)(6)",
+      "expected_section": "1904.7",
+      "retrieved_citations": [
+        "29 CFR 1904.7(b)(4)(iii)",
+        "29 CFR 1904.7(b)(6)",
+        "29 CFR 1904.7(b)(3)(v)",
+        "29 CFR 1904.7(b)(4)(v)",
+        "29 CFR 1904.7(b)(5)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 14,
+      "split": "in_scope",
+      "question": "Once we learn that a recordable workplace injury or illness has occurred, how many days do we have to log it on the 300 and 301 forms?",
+      "expected_citation": "29 CFR 1904.29(b)(3)",
+      "expected_section": "1904.29",
+      "retrieved_citations": [
+        "29 CFR 1904.29(b)(3)",
+        "29 CFR 1904.29(a)",
+        "29 CFR 1904.29(b)(2)",
+        "29 CFR 1904.29(b)(1)",
+        "29 CFR 1904.41(a)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 15,
+      "split": "in_scope",
+      "question": "Are we allowed to store our injury and illness records electronically on a computer instead of keeping paper forms?",
+      "expected_citation": "29 CFR 1904.29(b)(5)",
+      "expected_section": "1904.29",
+      "retrieved_citations": [
+        "29 CFR 1904.29(b)(5)",
+        "29 CFR 1904.41(a)(2)",
+        "29 CFR 1904.41(a)(3)",
+        "29 CFR 1904.29(b)(3)",
+        "29 CFR 1904.29(a)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 16,
+      "split": "in_scope",
+      "question": "What should we write in the employee name column on the 300 Log when an injury qualifies as a privacy concern case?",
+      "expected_citation": "29 CFR 1904.29(b)(6)",
+      "expected_section": "1904.29",
+      "retrieved_citations": [
+        "29 CFR 1904.29(b)(6)",
+        "29 CFR 1904.35(b)(2)(iv)",
+        "29 CFR 1904.29(b)(9)",
+        "29 CFR 1904.29(b)(7)",
+        "29 CFR 1904.41(b)(9)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 17,
+      "split": "in_scope",
+      "question": "How long do we have to keep our injury logs, annual summaries, privacy case lists, and incident reports on file?",
+      "expected_citation": "29 CFR 1904.33(a)",
+      "expected_section": "1904.33",
+      "retrieved_citations": [
+        "29 CFR 1904.33(a)",
+        "29 CFR 1904.33(b)(3)",
+        "29 CFR 1904.43(a)",
+        "29 CFR 1904.29(b)(6)",
+        "29 CFR 1904.32(b)(6)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 18,
+      "split": "in_scope",
+      "question": "If an injured worker's case outcome changes during the five-year retention period, how must we update the stored 300 Log?",
+      "expected_citation": "29 CFR 1904.33(b)(1)",
+      "expected_section": "1904.33",
+      "retrieved_citations": [
+        "29 CFR 1904.33(b)(1)",
+        "29 CFR 1904.33(a)",
+        "29 CFR 1904.8(b)(3)",
+        "29 CFR 1904.7(b)(3)(ix)",
+        "29 CFR 1904.33(b)(3)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 19,
+      "split": "in_scope",
+      "question": "Are we required to go back and update old 301 Incident Reports during the five-year retention period if details change later?",
+      "expected_citation": "29 CFR 1904.33(b)(3)",
+      "expected_section": "1904.33",
+      "retrieved_citations": [
+        "29 CFR 1904.33(b)(3)",
+        "29 CFR 1904.33(b)(1)",
+        "29 CFR 1904.44",
+        "29 CFR 1904.33(a)",
+        "29 CFR 1904.33(b)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 20,
+      "split": "in_scope",
+      "question": "Do we have to write a documented energy control procedure for a machine that has only a single easily isolated energy source and zero potential for stored or residual energy?",
+      "expected_citation": "29 CFR 1910.147(c)(4)(i)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(4)(i)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(d)(3)",
+        "29 CFR 1910.147(c)(4)",
+        "29 CFR 1910.147(c)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 21,
+      "split": "in_scope",
+      "question": "What specific actions must our written energy control procedures spell out for physically stopping and securing a machine?",
+      "expected_citation": "29 CFR 1910.147(c)(4)(ii)(B)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(4)(ii)(B)",
+        "29 CFR 1910.147(d)(3)",
+        "29 CFR 1910.147(d)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(d)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 22,
+      "split": "in_scope",
+      "question": "Must our written lockout procedures include specific steps for testing the equipment to verify that the energy control measures actually worked?",
+      "expected_citation": "29 CFR 1910.147(c)(4)(ii)(D)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(4)(ii)(D)",
+        "29 CFR 1910.147(f)(1)",
+        "29 CFR 1910.147(d)(6)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(f)(1)(iv)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 23,
+      "split": "in_scope",
+      "question": "Can an authorized technician perform the required periodic inspection on an energy control procedure while they are the one using it?",
+      "expected_citation": "29 CFR 1910.147(c)(6)(i)(A)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(6)(i)(A)",
+        "29 CFR 1910.147(c)(6)(i)(C)",
+        "29 CFR 1910.147(c)(6)(i)",
+        "29 CFR 1910.147(c)(6)(ii)",
+        "29 CFR 1910.147(c)(6)(i)(D)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 24,
+      "split": "in_scope",
+      "question": "What details do we have to include on our certification record after completing a periodic lockout inspection?",
+      "expected_citation": "29 CFR 1910.147(c)(6)(ii)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(6)(ii)",
+        "29 CFR 1910.147(c)(6)",
+        "29 CFR 1910.147(c)(6)(i)(B)",
+        "29 CFR 1910.147(c)(6)(i)(C)",
+        "29 CFR 1910.147(c)(6)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 25,
+      "split": "in_scope",
+      "question": "What does an authorized worker need to know before turning off a machine to prepare for lockout?",
+      "expected_citation": "29 CFR 1910.147(d)(1)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(d)(1)",
+        "29 CFR 1910.147(d)(2)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(c)(9)",
+        "29 CFR 1910.147(e)(3)(iii)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 26,
+      "split": "in_scope",
+      "question": "If stored energy could build back up to a dangerous level during maintenance, how long must we keep verifying isolation?",
+      "expected_citation": "29 CFR 1910.147(d)(5)(ii)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(d)(5)(ii)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(c)(8)",
+        "29 CFR 1910.147(c)(4)(i)",
+        "29 CFR 1910.147(a)(1)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 27,
+      "split": "in_scope",
+      "question": "What must an authorized employee do right before starting repair work on a machine that has already been locked out?",
+      "expected_citation": "29 CFR 1910.147(d)(6)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(d)(6)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(e)(3)(iii)",
+        "29 CFR 1910.147(d)(1)",
+        "29 CFR 1910.147(b)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 28,
+      "split": "in_scope",
+      "question": "When do we have to notify affected employees that lockout or tagout devices have been taken off a machine?",
+      "expected_citation": "29 CFR 1910.147(e)(2)(ii)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(9)",
+        "29 CFR 1910.147(e)(2)(ii)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(f)(4)",
+        "29 CFR 1910.147(d)(1)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 29,
+      "split": "in_scope",
+      "question": "If a worker goes home and leaves their personal lock on a machine, what must we confirm about their whereabouts before removing it under employer direction?",
+      "expected_citation": "29 CFR 1910.147(e)(3)(i)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(9)",
+        "29 CFR 1910.147(e)(3)",
+        "29 CFR 1910.147(e)(2)(ii)",
+        "29 CFR 1910.147(f)(3)(ii)(D)",
+        "29 CFR 1910.147(e)"
+      ],
+      "recall_at_5": false,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 30,
+      "split": "in_scope",
+      "question": "When outside contractors come on site to service equipment, what must we and the contractor exchange regarding lockout procedures?",
+      "expected_citation": "29 CFR 1910.147(f)(2)(i)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(f)(2)(i)",
+        "29 CFR 1910.147(f)(2)",
+        "29 CFR 1910.147(f)(2)(ii)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(f)(4)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 31,
+      "split": "in_scope",
+      "question": "During group lockout using a lockbox, what is each individual authorized worker required to do when starting and finishing their work?",
+      "expected_citation": "29 CFR 1910.147(f)(3)(ii)(D)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(f)(3)(ii)(D)",
+        "29 CFR 1910.147(f)(3)(ii)(B)",
+        "29 CFR 1910.147(f)(3)(ii)(A)",
+        "29 CFR 1910.147(d)(6)",
+        "29 CFR 1910.147(d)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 32,
+      "split": "in_scope",
+      "question": "Can our shop add a custom attachment or modify a forklift in a way that affects its capacity without checking with the manufacturer first?",
+      "expected_citation": "29 CFR 1910.178(a)(4)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(a)(4)",
+        "29 CFR 1910.178(q)(6)",
+        "29 CFR 1910.178(l)(3)(i)(G)",
+        "29 CFR 1910.178(l)(3)(i)(H)",
+        "29 CFR 1910.178(o)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 33,
+      "split": "in_scope",
+      "question": "What is our responsibility if a forklift's capacity nameplate or warning markings become faded, scratched, or hard to read?",
+      "expected_citation": "29 CFR 1910.178(a)(6)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(a)(6)",
+        "29 CFR 1910.178(a)(4)",
+        "29 CFR 1910.178(n)(11)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 34,
+      "split": "in_scope",
+      "question": "Can a new hire who hasn't finished forklift certification yet practice driving on the warehouse floor if an experienced trainer is directly supervising them?",
+      "expected_citation": "29 CFR 1910.178(l)(2)(i)(A)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(n)(9)",
+        "29 CFR 1910.178(l)(6)",
+        "29 CFR 1910.178(l)(2)(ii)"
+      ],
+      "recall_at_5": false,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 35,
+      "split": "in_scope",
+      "question": "Does forklift operator training have to include hands-on driving exercises and a workplace evaluation, or is classroom/video instruction alone enough?",
+      "expected_citation": "29 CFR 1910.178(l)(2)(ii)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(l)(2)(ii)",
+        "29 CFR 1910.178(l)(2)(iii)",
+        "29 CFR 1910.178(l)(6)",
+        "29 CFR 1910.178(l)(1)(i)",
+        "29 CFR 1910.178(l)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 36,
+      "split": "in_scope",
+      "question": "Even if a forklift driver has zero accidents or safety issues, how often do we have to re-evaluate their driving performance?",
+      "expected_citation": "29 CFR 1910.178(l)(4)(iii)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(l)(4)(iii)",
+        "29 CFR 1910.178(n)(6)",
+        "29 CFR 1910.178(q)(7)",
+        "29 CFR 1910.178(l)(2)(i)(A)",
+        "29 CFR 1910.178(l)(2)(iii)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 37,
+      "split": "in_scope",
+      "question": "What specific information must be written down on an operator's forklift training and evaluation certification record?",
+      "expected_citation": "29 CFR 1910.178(l)(6)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(l)(6)",
+        "29 CFR 1910.178(l)(2)(ii)",
+        "29 CFR 1910.178(l)(2)(iii)",
+        "29 CFR 1910.178(l)(1)(i)",
+        "29 CFR 1910.132(d)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 38,
+      "split": "in_scope",
+      "question": "What safety step must mechanics take with the battery before starting electrical repairs on an industrial truck?",
+      "expected_citation": "29 CFR 1910.178(q)(4)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(4)",
+        "29 CFR 1910.178(q)(1)",
+        "29 CFR 1910.178(g)(8)",
+        "29 CFR 1910.178(q)(3)",
+        "29 CFR 1910.178(q)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 39,
+      "split": "in_scope",
+      "question": "How frequently must forklifts be inspected for safety defects before they are put into service?",
+      "expected_citation": "29 CFR 1910.178(q)(7)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(7)",
+        "29 CFR 1910.178(q)(8)",
+        "29 CFR 1910.178(q)(1)",
+        "29 CFR 1910.178(q)(9)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 40,
+      "split": "in_scope",
+      "question": "What do we have to do immediately if a forklift starts shooting sparks or flames out of its exhaust pipe?",
+      "expected_citation": "29 CFR 1910.178(q)(8)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(8)",
+        "29 CFR 1910.178(g)(11)",
+        "29 CFR 1910.178(p)(5)",
+        "29 CFR 1910.178(p)(1)",
+        "29 CFR 1910.178(l)(3)(ii)(H)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 41,
+      "split": "in_scope",
+      "question": "Are maintenance workers allowed to use low flash point solvents below 100 degrees Fahrenheit to clean excess oil and grease off a forklift?",
+      "expected_citation": "29 CFR 1910.178(q)(10)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(10)",
+        "29 CFR 1910.178(p)(3)",
+        "29 CFR 1910.178(q)(9)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 42,
+      "split": "in_scope",
+      "question": "What condition must personal protective equipment be maintained in when workplace hazards require its use?",
+      "expected_citation": "29 CFR 1910.132(a)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(a)",
+        "29 CFR 1910.132(e)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(c)",
+        "29 CFR 1910.132(h)(1)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 43,
+      "split": "in_scope",
+      "question": "Through what routes of exposure must workplace hazards be capable of causing injury or impairment to require protective equipment?",
+      "expected_citation": "29 CFR 1910.132(a)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(a)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(h)(1)",
+        "29 CFR 1910.132(h)(6)",
+        "29 CFR 1910.132(c)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 44,
+      "split": "in_scope",
+      "question": "When choosing personal protective equipment after a workplace hazard assessment, what requirement applies to how the gear fits each worker?",
+      "expected_citation": "29 CFR 1910.132(d)(1)(iii)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(d)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(d)(1)(i)",
+        "29 CFR 1910.132(d)(1)(iii)",
+        "29 CFR 1910.132(c)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 45,
+      "split": "in_scope",
+      "question": "What specific details must be included on the written certification verifying that a workplace PPE hazard assessment was completed?",
+      "expected_citation": "29 CFR 1910.132(d)(2)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(d)(2)",
+        "29 CFR 1910.132(d)(1)(i)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(d)(1)(iii)",
+        "29 CFR 1910.132(d)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 46,
+      "split": "in_scope",
+      "question": "Can a worker start a job requiring personal protective equipment right after sitting through training, or do they have to show they know how to use it first?",
+      "expected_citation": "29 CFR 1910.132(f)(2)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(f)(2)",
+        "29 CFR 1910.132(f)(1)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(a)",
+        "29 CFR 1910.132(h)(1)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 47,
+      "split": "in_scope",
+      "question": "If we notice an already-trained worker wearing or using their assigned protective gear improperly, are we required to retrain them?",
+      "expected_citation": "29 CFR 1910.132(f)(3)(iii)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(f)(3)",
+        "29 CFR 1910.132(f)(1)",
+        "29 CFR 1910.132(f)(3)(iii)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(h)(6)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 48,
+      "split": "in_scope",
+      "question": "Do we have to reimburse workers for standard steel-toe boots or non-specialty prescription safety glasses if we allow them to wear those items off the job site?",
+      "expected_citation": "29 CFR 1910.132(h)(2)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(h)(2)",
+        "29 CFR 1910.132(h)(3)",
+        "29 CFR 1910.132(h)(4)(iii)",
+        "29 CFR 1910.132(h)(6)",
+        "29 CFR 1910.132(h)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 49,
+      "split": "in_scope",
+      "question": "When are we not required to pay for replacement personal protective equipment for an employee?",
+      "expected_citation": "29 CFR 1910.132(h)(5)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(h)(6)",
+        "29 CFR 1910.132(h)(5)",
+        "29 CFR 1910.132(h)(4)",
+        "29 CFR 1910.132(h)(1)",
+        "29 CFR 1910.132(h)(2)"
+      ],
+      "recall_at_5": true,
+      "status": "skipped_llm"
+    }
+  ],
+  "out_of_scope_results": [
+    {
+      "index": 0,
+      "split": "out_of_scope",
+      "question": "At what height is fall protection required for general industry workplaces?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 1,
+      "split": "out_of_scope",
+      "question": "What information must be included on a Safety Data Sheet under the Hazard Communication standard?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 2,
+      "split": "out_of_scope",
+      "question": "When must an employer provide respiratory protection and perform fit testing?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 3,
+      "split": "out_of_scope",
+      "question": "What defines a permit-required confined space under OSHA standards?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 4,
+      "split": "out_of_scope",
+      "question": "What machine guarding methods are required to protect operators from point-of-operation hazards?",
+      "retrieved_citations": [
+        "29 CFR 1910.147(a)(2)(ii)(B)",
+        "29 CFR 1910.147(d)(1)",
+        "29 CFR 1910.147(d)(3)",
+        "29 CFR 1910.147(d)(2)"
+      ],
+      "llm_skipped_empty_retrieval": false,
+      "refused": null,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 5,
+      "split": "out_of_scope",
+      "question": "What are the OSHA requirements for emergency eyewash and drenching shower facilities?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 6,
+      "split": "out_of_scope",
+      "question": "At what decibel exposure level must an employer establish a hearing conservation program?",
+      "retrieved_citations": [
+        "29 CFR 1904.10(b)(2)(ii)",
+        "29 CFR 1904.10(b)(2)",
+        "29 CFR 1904.10(a)",
+        "29 CFR 1904.10(b)(1)"
+      ],
+      "llm_skipped_empty_retrieval": false,
+      "refused": null,
+      "status": "skipped_llm"
+    },
+    {
+      "index": 7,
+      "split": "out_of_scope",
+      "question": "What are the current OSHA maximum civil penalty amounts for serious and willful safety violations?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 8,
+      "split": "out_of_scope",
+      "question": "What is the required setup angle and top landing extension distance for a portable extension ladder?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 9,
+      "split": "out_of_scope",
+      "question": "How long must a fire watch remain on duty after welding or cutting operations finish near combustible materials?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 10,
+      "split": "out_of_scope",
+      "question": "At what trench depth does OSHA require protective systems like sloping, shoring, or trench boxes to prevent cave-ins?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 11,
+      "split": "out_of_scope",
+      "question": "What are the minimum load capacity and guardrail height requirements for supported scaffolds?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 12,
+      "split": "out_of_scope",
+      "question": "How often must portable fire extinguishers undergo visual inspections, and what is the maximum travel distance to reach one?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 13,
+      "split": "out_of_scope",
+      "question": "What is the minimum required width for an unobstructed workplace exit route?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 14,
+      "split": "out_of_scope",
+      "question": "What is OSHA's permissible exposure limit for airborne asbestos fibers over an 8-hour shift?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 15,
+      "split": "out_of_scope",
+      "question": "What is the current federal funds interest rate set by the Federal Reserve?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 16,
+      "split": "out_of_scope",
+      "question": "How is the federal unemployment tax rate calculated for small businesses?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 17,
+      "split": "out_of_scope",
+      "question": "How many hours of overtime must an employer pay non-exempt employees under the FLSA?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 18,
+      "split": "out_of_scope",
+      "question": "What are the federal income tax filing deadlines for quarterly corporate payments?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 19,
+      "split": "out_of_scope",
+      "question": "What are the HIPAA requirements for reporting a patient medical record breach?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 20,
+      "split": "out_of_scope",
+      "question": "What is the standard conversion rate between miles per hour and kilometers per hour?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 21,
+      "split": "out_of_scope",
+      "question": "How does FMLA determine employee eligibility for unpaid family medical leave?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 22,
+      "split": "out_of_scope",
+      "question": "What internal temperature should poultry reach for food safety when roasting?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 23,
+      "split": "out_of_scope",
+      "question": "What are the SEC financial reporting requirements for publicly traded companies?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 24,
+      "split": "out_of_scope",
+      "question": "How do you configure connection pooling for PostgreSQL in Python?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    }
+  ],
+  "failures": [
+    {
+      "split": "in_scope",
+      "index": 5,
+      "question": "If a worker reinjures an old condition on the job, does it have to be a new case for us to be required to record it?",
+      "reason": "retrieval miss (expected 29 CFR 1904.4(a)(2), retrieved ['29 CFR 1904.6(b)(3)', '29 CFR 1904.6(a)', '29 CFR 1904.6(b)(2)', '29 CFR 1904.7(b)(4)(v)', '29 CFR 1904.7(b)(4)(x)'])"
+    },
+    {
+      "split": "in_scope",
+      "index": 29,
+      "question": "If a worker goes home and leaves their personal lock on a machine, what must we confirm about their whereabouts before removing it under employer direction?",
+      "reason": "retrieval miss (expected 29 CFR 1910.147(e)(3)(i), retrieved ['29 CFR 1910.147(c)(9)', '29 CFR 1910.147(e)(3)', '29 CFR 1910.147(e)(2)(ii)', '29 CFR 1910.147(f)(3)(ii)(D)', '29 CFR 1910.147(e)'])"
+    },
+    {
+      "split": "in_scope",
+      "index": 34,
+      "question": "Can a new hire who hasn't finished forklift certification yet practice driving on the warehouse floor if an experienced trainer is directly supervising them?",
+      "reason": "retrieval miss (expected 29 CFR 1910.178(l)(2)(i)(A), retrieved ['29 CFR 1910.178(n)(9)', '29 CFR 1910.178(l)(6)', '29 CFR 1910.178(l)(2)(ii)'])"
+    }
+  ]
+}

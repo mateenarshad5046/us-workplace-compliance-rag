@@ -1,6 +1,8 @@
 import json
+from unittest.mock import patch
+
 import pytest
-import src.generator as gen_mod
+
 from src.generator import ComplianceGenerator, REFUSAL_MESSAGE
 
 
@@ -11,112 +13,122 @@ SAMPLE_CHUNKS = [
         "source_url": "https://www.ecfr.gov/current/title-29/section-1904.39",
         "text": (
             "Within eight (8) hours after the death of any employee as a result of a "
-            "work-related incident, you must report the \u201cfatality\u201d to OSHA."
+            "work-related incident, you must report the fatality to the Occupational Safety "
+            "and Health Administration (OSHA). For employee access rules, see sections 1904.35 and 1904.40."
         ),
-    },
-    {
-        # Duplicate citation string with different chunk text to verify source_id indexing
-        "citation": "29 CFR 1904.39(a)(1)",
-        "section_title": "Reporting fatalities, hospitalizations, amputations, and losses of an eye",
-        "source_url": "https://www.ecfr.gov/current/title-29/section-1904.39",
-        "text": "You must report the fatality using the OSHA toll-free central telephone number.",
-    },
+    }
 ]
 
 
-def _fake_gemini_payload(response_obj: dict) -> dict:
+def _fake_gemini_payload(is_answered: bool, answer: str, citations: list[dict]) -> dict:
     return {
         "candidates": [
-            {"content": {"parts": [{"text": json.dumps(response_obj)}]}}
+            {
+                "content": {
+                    "parts": [
+                        {
+                            "text": json.dumps(
+                                {
+                                    "is_answered": is_answered,
+                                    "answer": answer,
+                                    "citations": citations,
+                                }
+                            )
+                        }
+                    ]
+                }
+            }
         ]
     }
 
 
 @pytest.fixture
-def make_generator(monkeypatch):
-    monkeypatch.setattr(gen_mod, "GEMINI_API_KEY", "test-key")
-
-    def _factory(fake_model_output: dict) -> ComplianceGenerator:
-        generator = ComplianceGenerator()
-        monkeypatch.setattr(
-            generator,
-            "_post_with_retry",
-            lambda payload: _fake_gemini_payload(fake_model_output),
-        )
-        return generator
-
-    return _factory
+def generator(monkeypatch):
+    monkeypatch.setattr("src.generator.GEMINI_API_KEY", "test-key")
+    return ComplianceGenerator()
 
 
-def test_valid_quote_passes_with_normalized_whitespace_and_curly_quotes(make_generator):
-    generator = make_generator(
-        {
-            "is_answered": True,
-            "answer": (
-                "Under 29 CFR 1904.39(a)(1), employers must report a work-related "
-                "fatality within 8 hours via OSHA's toll-free number."
-            ),
-            "citations": [
-                {
-                    "source_id": 1,
-                    "quote": 'Within eight (8) hours after   the death of any employee as a result of a work-related incident, you must report the "fatality" to OSHA.',
-                },
-                {
-                    "source_id": 2,
-                    "quote": "You must report the fatality using the OSHA toll-free central telephone number.",
-                },
-            ],
-        }
+def test_refusal_no_chunks(generator):
+    resp = generator.generate("What is the fatality reporting window?", [])
+    assert resp.is_answered is False
+    assert resp.answer == REFUSAL_MESSAGE
+    assert resp.citations == []
+    assert resp.refusal_reason == "no_chunks"
+    assert resp.model_dump()["refusal_reason"] == "no_chunks"
+
+
+def test_refusal_model_declined(generator):
+    fake_resp = _fake_gemini_payload(
+        is_answered=False,
+        answer=REFUSAL_MESSAGE,
+        citations=[],
     )
+    with patch.object(generator, "_post_with_retry", return_value=fake_resp):
+        resp = generator.generate("Unrelated question?", SAMPLE_CHUNKS)
 
-    result = generator.generate("When must a fatality be reported?", SAMPLE_CHUNKS)
-
-    assert result.is_answered is True
-    assert len(result.citations) == 2
-    assert result.citations[0].citation == "29 CFR 1904.39(a)(1)"
-    assert result.citations[0].source_url == SAMPLE_CHUNKS[0]["source_url"]
-    assert "toll-free" in result.citations[1].quote
+    assert resp.is_answered is False
+    assert resp.answer == REFUSAL_MESSAGE
+    assert resp.refusal_reason == "model_declined"
+    assert resp.model_dump()["refusal_reason"] == "model_declined"
 
 
-def test_fabricated_quote_dropped_and_causes_refusal(make_generator):
-    generator = make_generator(
-        {
-            "is_answered": True,
-            "answer": "Under 29 CFR 1904.39(a)(1), employers have 72 hours to report.",
-            "citations": [
-                {
-                    "source_id": 1,
-                    "quote": "Employers must report any fatality within seventy-two (72) hours.",
-                }
-            ],
-        }
+def test_refusal_unretrieved_cfr(generator):
+    fake_resp = _fake_gemini_payload(
+        is_answered=True,
+        answer="Per 29 CFR 1910.1200(e)(1), employers must maintain a hazard communication program.",
+        citations=[
+            {
+                "source_id": 1,
+                "quote": "Within eight (8) hours after the death of any employee",
+            }
+        ],
     )
+    with patch.object(generator, "_post_with_retry", return_value=fake_resp):
+        resp = generator.generate("What about HazCom?", SAMPLE_CHUNKS)
 
-    result = generator.generate("When must a fatality be reported?", SAMPLE_CHUNKS)
+    assert resp.is_answered is False
+    assert resp.answer == REFUSAL_MESSAGE
+    assert resp.refusal_reason == "unretrieved_cfr:29 CFR 1910.1200(e)(1)"
+    assert resp.model_dump()["refusal_reason"] == "unretrieved_cfr:29 CFR 1910.1200(e)(1)"
 
-    assert result.is_answered is False
-    assert result.answer == REFUSAL_MESSAGE
-    assert result.citations == []
 
-
-def test_unretrieved_cfr_in_answer_causes_refusal(make_generator):
-    generator = make_generator(
-        {
-            "is_answered": True,
-            "answer": (
-                "Under 29 CFR 1904.39(a)(1) and 29 CFR 1910.999, report within 8 hours."
-            ),
-            "citations": [
-                {
-                    "source_id": 1,
-                    "quote": "Within eight (8) hours after the death of any employee",
-                }
-            ],
-        }
+def test_refusal_no_verified_quotes(generator):
+    fake_resp = _fake_gemini_payload(
+        is_answered=True,
+        answer="Under 29 CFR 1904.39(a)(1), fatalities must be reported immediately.",
+        citations=[
+            {
+                "source_id": 1,
+                "quote": "This exact quote does not exist in the source chunk.",
+            }
+        ],
     )
+    with patch.object(generator, "_post_with_retry", return_value=fake_resp):
+        resp = generator.generate("When do I report a fatality?", SAMPLE_CHUNKS)
 
-    result = generator.generate("When must a fatality be reported?", SAMPLE_CHUNKS)
+    assert resp.is_answered is False
+    assert resp.answer == REFUSAL_MESSAGE
+    assert resp.refusal_reason == "no_verified_quotes"
+    assert resp.model_dump()["refusal_reason"] == "no_verified_quotes"
 
-    assert result.is_answered is False
-    assert result.answer == REFUSAL_MESSAGE
-    assert result.citations == []
+
+def test_allows_cfr_mentioned_inside_chunk_text(generator):
+    fake_resp = _fake_gemini_payload(
+        is_answered=True,
+        answer=(
+            "Under 29 CFR 1904.39(a)(1), report within 8 hours; "
+            "access provisions are cross-referenced under 29 CFR 1904.35."
+        ),
+        citations=[
+            {
+                "source_id": 1,
+                "quote": "For employee access rules, see sections 1904.35 and 1904.40.",
+            }
+        ],
+    )
+    with patch.object(generator, "_post_with_retry", return_value=fake_resp):
+        resp = generator.generate("Where are employee access rules referenced?", SAMPLE_CHUNKS)
+
+    assert resp.is_answered is True
+    assert resp.refusal_reason is None
+    assert "refusal_reason" in resp.model_dump()

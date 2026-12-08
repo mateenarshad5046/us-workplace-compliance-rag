@@ -1,9 +1,9 @@
 import json
 import random
+import re
 import sys
 import time
 import httpx
-import re
 from pydantic import BaseModel, Field
 
 from src.config import GEMINI_API_KEY, GENERATION_MODEL
@@ -22,6 +22,7 @@ class ComplianceResponse(BaseModel):
     is_answered: bool
     answer: str
     citations: list[CitationItem] = Field(default_factory=list)
+    refusal_reason: str | None = None
 
 
 REFUSAL_MESSAGE = (
@@ -105,6 +106,7 @@ class ComplianceGenerator:
                 is_answered=False,
                 answer=REFUSAL_MESSAGE,
                 citations=[],
+                refusal_reason="no_chunks",
             )
 
         quote_translation = str.maketrans({
@@ -124,17 +126,38 @@ class ComplianceGenerator:
         def _norm_cfr(ref: str) -> str:
             return re.sub(r"\s+", " ", ref.replace("§", " ")).strip()
 
-        cfr_pattern = re.compile(
-            r"\b\d+\s+C\.?F\.?R\.?\s+(?:Part\s+|§\s*)?\d+(?:\.\d+)?(?:\([A-Za-z0-9]+\))*",
+        def _extract_cfr_tokens(text: str) -> set[str]:
+            tokens: set[str] = set()
+            for m in full_cfr_pattern.finditer(text):
+                tokens.add(_norm_cfr(m.group(0)).lower())
+            for m in bare_section_pattern.finditer(text):
+                tokens.add(m.group(1).lower())
+            return tokens
+
+        full_cfr_pattern = re.compile(
+            r"\b(\d+)\s+C\.?F\.?R\.?\s+(?:Part\s+|§+\s*)?(\d+(?:\.\d+)?(?:\([A-Za-z0-9]+\))*)",
+            re.IGNORECASE,
+        )
+        bare_section_pattern = re.compile(
+            r"(?:§+\s*|sections?\s+|parts?\s+)(\d+(?:\.\d+)?(?:\([A-Za-z0-9]+\))*)",
             re.IGNORECASE,
         )
 
         chunks_by_id: dict[int, dict] = {
             i: c for i, c in enumerate(retrieved_chunks, start=1)
         }
-        allowed_citation_strings: set[str] = {
-            _norm_cfr(c["citation"]) for c in retrieved_chunks
-        }
+
+        allowed_full_cfrs: set[str] = set()
+        allowed_section_tokens: set[str] = set()
+        for c in retrieved_chunks:
+            citation_norm = _norm_cfr(c["citation"]).lower()
+            allowed_full_cfrs.add(citation_norm)
+            allowed_section_tokens.update(_extract_cfr_tokens(c["citation"]))
+            allowed_section_tokens.update(_extract_cfr_tokens(c["text"]))
+            for m in full_cfr_pattern.finditer(c["citation"]):
+                allowed_section_tokens.add(m.group(2).lower())
+            for m in full_cfr_pattern.finditer(c["text"]):
+                allowed_section_tokens.add(m.group(2).lower())
 
         context_blocks = "\n\n".join(
             f"--- SOURCE {i} ---\n"
@@ -178,17 +201,22 @@ class ComplianceGenerator:
                 is_answered=False,
                 answer=REFUSAL_MESSAGE,
                 citations=[],
+                refusal_reason="model_declined",
             )
 
         # Refuse if the answer mentions any CFR reference not present in retrieved chunks
-        referenced_cfrs = cfr_pattern.findall(answer_text)
-        if any(_norm_cfr(ref) not in allowed_citation_strings for ref in referenced_cfrs):
-            return ComplianceResponse(
-                question=question,
-                is_answered=False,
-                answer=REFUSAL_MESSAGE,
-                citations=[],
-            )
+        for m in full_cfr_pattern.finditer(answer_text):
+            raw_ref = m.group(0)
+            norm_ref = _norm_cfr(raw_ref).lower()
+            sec_num = m.group(2).lower()
+            if norm_ref not in allowed_full_cfrs and sec_num not in allowed_section_tokens:
+                return ComplianceResponse(
+                    question=question,
+                    is_answered=False,
+                    answer=REFUSAL_MESSAGE,
+                    citations=[],
+                    refusal_reason=f"unretrieved_cfr:{_norm_cfr(raw_ref)}",
+                )
 
         # Verify each citation by 1-based source_id and normalized substring quote match
         verified_citations: list[CitationItem] = []
@@ -228,6 +256,7 @@ class ComplianceGenerator:
                 is_answered=False,
                 answer=REFUSAL_MESSAGE,
                 citations=[],
+                refusal_reason="no_verified_quotes",
             )
 
         return ComplianceResponse(
@@ -235,7 +264,9 @@ class ComplianceGenerator:
             is_answered=True,
             answer=answer_text,
             citations=verified_citations,
+            refusal_reason=None,
         )
+
 
 if __name__ == "__main__":
     query = (

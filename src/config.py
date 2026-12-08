@@ -14,5 +14,5 @@ GENERATION_MODEL = os.getenv("GENERATION_MODEL", "gemini-3.5-flash-lite").strip(
 
 # Retrieval & out-of-scope refusal thresholds
 TOP_K = 5
-MIN_COSINE_SCORE = 0.48
-MIN_BM25_SCORE = 2.5
+MIN_COSINE_SCORE = 0.67
+MIN_BM25_SCORE = 4.5

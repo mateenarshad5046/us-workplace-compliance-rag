@@ -1,0 +1,1680 @@
+{
+  "timestamp": "20261207_174351",
+  "interrupted": false,
+  "config": {
+    "skip_llm": false,
+    "limit": null,
+    "sleep": 6.0
+  },
+  "summary": {
+    "retrieval_recall_at_5": 0.94,
+    "exact_citation_accuracy": 0.92,
+    "section_accuracy": 0.92,
+    "avg_keyword_coverage": 0.9083,
+    "false_refusal_rate_in_scope": 0.06,
+    "refusal_rate_out_of_scope": 1.0,
+    "latency_p50_ms": 3210.97,
+    "latency_p95_ms": 18711.34,
+    "error_count": 0
+  },
+  "in_scope_results": [
+    {
+      "index": 0,
+      "split": "in_scope",
+      "question": "How quickly do we have to notify OSHA if an employee dies from a work-related incident?",
+      "expected_citation": "29 CFR 1904.39(a)(1)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(a)(1)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(a)(3)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Within eight (8) hours after the death of any employee as a result of a work-related incident, you must report the fatality to the Occupational Safety and Health Administration (OSHA), U.S. Department of Labor as specified in 29 CFR 1904.39(a)(1).",
+      "returned_citations": [
+        "29 CFR 1904.39(a)(1)"
+      ],
+      "returned_quotes": [
+        "Within eight (8) hours after the death of any employee as a result of a work-related incident, you must report the fatality to the Occupational Safety and Health Administration (OSHA), U.S. Department of Labor."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 3014.15,
+      "status": "ok"
+    },
+    {
+      "index": 1,
+      "split": "in_scope",
+      "question": "What is the deadline for reporting an employee's amputation, eye loss, or in-patient hospitalization after a workplace incident?",
+      "expected_citation": "29 CFR 1904.39(a)(2)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(b)(7)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Within twenty-four (24) hours after the in-patient hospitalization of one or more employees or an employee's amputation or an employee's loss of an eye, as a result of a work-related incident, you must report the in-patient hospitalization, amputation, or loss of an eye to OSHA according to 29 CFR 1904.39(a)(2).",
+      "returned_citations": [
+        "29 CFR 1904.39(a)(2)"
+      ],
+      "returned_quotes": [
+        "Within twenty-four (24) hours after the in-patient hospitalization of one or more employees or an employee's amputation or an employee's loss of an eye, as a result of a work-related incident, you must report the in-patient hospitalization, amputation, or loss of an eye to OSHA."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2688.05,
+      "status": "ok"
+    },
+    {
+      "index": 2,
+      "split": "in_scope",
+      "question": "Can I just leave a voicemail, send an email, or fax the local OSHA Area Office to report a severe injury if the office is closed?",
+      "expected_citation": "29 CFR 1904.39(b)(1)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(1)",
+        "29 CFR 1904.39(a)(3)(i)",
+        "29 CFR 1904.39(b)(5)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(4)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "No, if the Area Office is closed, you must report the fatality, in-patient hospitalization, amputation, or loss of an eye using either the 800 number or the reporting application located on OSHA's public Web site at www.osha.gov as specified in 29 CFR 1904.39(b)(1).",
+      "returned_citations": [
+        "29 CFR 1904.39(b)(1)"
+      ],
+      "returned_quotes": [
+        "No, if the Area Office is closed, you must report the fatality, in-patient hospitalization, amputation, or loss of an eye using either the 800 number or the reporting application located on OSHA's public Web site at www.osha.gov."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2576.29,
+      "status": "ok"
+    },
+    {
+      "index": 3,
+      "split": "in_scope",
+      "question": "Do we have to report an employee's hospitalization to OSHA if they were injured in a car crash on a public highway outside of a construction work zone?",
+      "expected_citation": "29 CFR 1904.39(b)(3)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(3)",
+        "29 CFR 1904.39(b)(4)",
+        "29 CFR 1904.39(b)(10)",
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(b)(1)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "If the motor vehicle accident occurred on a public street or highway, but not in a construction work zone, you do not have to report the fatality, in-patient hospitalization, amputation, or loss of an eye to OSHA, as stated in 29 CFR 1904.39(b)(3). However, it must be recorded on your OSHA injury and illness records if you are required to keep them.",
+      "returned_citations": [
+        "29 CFR 1904.39(b)(3)"
+      ],
+      "returned_quotes": [
+        "If the motor vehicle accident occurred on a public street or highway, but not in a construction work zone, you do not have to report the fatality, in-patient hospitalization, amputation, or loss of an eye to OSHA. However, the fatality, in-patient hospitalization, amputation, or loss of an eye must be recorded on your OSHA injury and illness records, if you are required to keep such records."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 19619.44,
+      "status": "ok"
+    },
+    {
+      "index": 4,
+      "split": "in_scope",
+      "question": "If a worker is admitted to the hospital solely for observation or diagnostic tests after an incident, does that need to be reported to OSHA?",
+      "expected_citation": "29 CFR 1904.39(b)(10)",
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(10)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(9)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(b)(7)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "No, you do not have to report an in-patient hospitalization that involves only observation or diagnostic testing according to 29 CFR 1904.39(b)(10).",
+      "returned_citations": [
+        "29 CFR 1904.39(b)(10)"
+      ],
+      "returned_quotes": [
+        "No, you do not have to report an in-patient hospitalization that involves only observation or diagnostic testing."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 0.75,
+      "latency_ms": 11817.47,
+      "status": "ok"
+    },
+    {
+      "index": 5,
+      "split": "in_scope",
+      "question": "If a worker reinjures an old condition on the job, does it have to be a new case for us to be required to record it?",
+      "expected_citation": "29 CFR 1904.4(a)(2)",
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.6(b)(3)",
+        "29 CFR 1904.6(a)",
+        "29 CFR 1904.6(b)(2)",
+        "29 CFR 1904.7(b)(4)(v)",
+        "29 CFR 1904.7(b)(4)(x)"
+      ],
+      "recall_at_5": false,
+      "is_answered": true,
+      "answer": "Yes. When an employee experiences the signs or symptoms of an injury or illness as a result of an event or exposure in the workplace, such as an episode of occupational asthma, you must treat the episode as a new case because the episode or recurrence was caused by an event or exposure in the workplace (29 CFR 1904.6(b)(2)).",
+      "returned_citations": [
+        "29 CFR 1904.6(b)(2)"
+      ],
+      "returned_quotes": [
+        "When an employee experiences the signs or symptoms of an injury or illness as a result of an event or exposure in the workplace, such as an episode of occupational asthma, must I treat the episode as a new case? Yes, because the episode or recurrence was caused by an event or exposure in the workplace, the incident must be treated as a new case."
+      ],
+      "exact_citation_match": false,
+      "section_match": false,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1995.65,
+      "status": "ok"
+    },
+    {
+      "index": 6,
+      "split": "in_scope",
+      "question": "Besides standard injury rules, what specific types of workplace cases have additional recording criteria?",
+      "expected_citation": "29 CFR 1904.4(b)(1)(iv)",
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.4(b)(1)(iv)",
+        "29 CFR 1904.7(b)(1)",
+        "29 CFR 1904.46(3)",
+        "29 CFR 1904.7(b)(2)",
+        "29 CFR 1904.4(a)(3)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1904.4(b)(1)(iv), the specific types of cases that have additional recording criteria include needlestick and sharps injury cases, tuberculosis cases, hearing loss cases, medical removal cases, and musculoskeletal disorder cases.",
+      "returned_citations": [
+        "29 CFR 1904.4(b)(1)(iv)"
+      ],
+      "returned_quotes": [
+        "(iv) Additional criteria. (Needlestick and sharps injury cases, tuberculosis cases, hearing loss cases, medical removal cases, and musculoskeletal disorder cases). See §§ 1904.8 through 1904.12."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 5810.69,
+      "status": "ok"
+    },
+    {
+      "index": 7,
+      "split": "in_scope",
+      "question": "What tool or guide is provided to help determine the steps for deciding whether a specific workplace injury or illness is recordable?",
+      "expected_citation": "29 CFR 1904.4(b)(2)",
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.4(b)(2)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.29(b)(7)",
+        "29 CFR 1904.7(b)(4)(iv)",
+        "29 CFR 1904.29(b)(3)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1904.4(b)(2), \"[t]he decision tree for recording work-related injuries and illnesses below shows the steps involved in making this determination\" (29 CFR 1904.4(b)(2)).",
+      "returned_citations": [
+        "29 CFR 1904.4(b)(2)"
+      ],
+      "returned_quotes": [
+        "The decision tree for recording work-related injuries and illnesses below shows the steps involved in making this determination."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 6405.92,
+      "status": "ok"
+    },
+    {
+      "index": 8,
+      "split": "in_scope",
+      "question": "Does the definition of a work environment cover only our physical building, or does it also include off-site locations and work equipment?",
+      "expected_citation": "29 CFR 1904.5(b)(1)",
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(1)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(3)",
+        "29 CFR 1904.46(2)",
+        "29 CFR 1904.5(a)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "OSHA defines the work environment as the establishment and other locations where one or more employees are working or are present as a condition of their employment, which includes physical locations as well as the equipment or materials used by the employee during the course of their work according to 29 CFR 1904.5(b)(1).",
+      "returned_citations": [
+        "29 CFR 1904.5(b)(1)"
+      ],
+      "returned_quotes": [
+        "OSHA defines the work environment as “the establishment and other locations where one or more employees are working or are present as a condition of their employment. The work environment includes not only physical locations, but also the equipment or materials used by the employee during the course of his or her work.”"
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 3231.37,
+      "status": "ok"
+    },
+    {
+      "index": 9,
+      "split": "in_scope",
+      "question": "When an employee is traveling for business, under what condition is an injury or illness considered work-related?",
+      "expected_citation": "29 CFR 1904.5(b)(6)",
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(6)",
+        "29 CFR 1904.5(b)(7)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(5)",
+        "29 CFR 1904.5(a)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1904.5(b)(6), injuries and illnesses that occur while an employee is on travel status are considered work-related if, at the time of the injury or illness, the employee was engaged in work activities “in the interest of the employer.” Examples of such activities include travel to and from customer contacts, conducting job tasks, and entertaining or being entertained to transact, discuss, or promote business.",
+      "returned_citations": [
+        "29 CFR 1904.5(b)(6)"
+      ],
+      "returned_quotes": [
+        "Injuries and illnesses that occur while an employee is on travel status are work-related if, at the time of the injury or illness, the employee was engaged in work activities “in the interest of the employer.” Examples of such activities include travel to and from customer contacts, conducting job tasks, and entertaining or being entertained to transact, discuss, or promote business (work-related entertainment includes only entertainment activities being engaged in at the direction of the employer)."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 3190.56,
+      "status": "ok"
+    },
+    {
+      "index": 10,
+      "split": "in_scope",
+      "question": "If a remote employee trips over their family dog at home while rushing to answer a work phone call, is that injury considered work-related?",
+      "expected_citation": "29 CFR 1904.5(b)(7)",
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(7)",
+        "29 CFR 1904.5(b)(6)",
+        "29 CFR 1904.46(3)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(5)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1904.5(b)(7), if an employee is injured because he or she trips on the family dog while rushing to answer a work phone call, the case is not considered work-related.",
+      "returned_citations": [
+        "29 CFR 1904.5(b)(7)"
+      ],
+      "returned_quotes": [
+        "If an employee is injured because he or she trips on the family dog while rushing to answer a work phone call, the case is not considered work-related."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 0.75,
+      "latency_ms": 5947.1,
+      "status": "ok"
+    },
+    {
+      "index": 11,
+      "split": "in_scope",
+      "question": "Is there a maximum cap on the number of days away from work we have to count on the log when a worker is out on extended leave?",
+      "expected_citation": "29 CFR 1904.7(b)(3)(vii)",
+      "expected_section": "1904.7",
+      "retrieved_citations": [
+        "29 CFR 1904.7(b)(3)(vii)",
+        "29 CFR 1904.7(b)(3)",
+        "29 CFR 1904.7(b)(3)(viii)",
+        "29 CFR 1904.7(b)(3)(ix)",
+        "29 CFR 1904.7(b)(3)(iv)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Yes, you may \"cap\" the total days away at 180 calendar days as specified in 29 CFR 1904.7(b)(3)(vii).",
+      "returned_citations": [
+        "29 CFR 1904.7(b)(3)(vii)"
+      ],
+      "returned_quotes": [
+        "Yes, you may “cap” the total days away at 180 calendar days. You are not required to keep track of the number of calendar days away from work if the injury or illness resulted in more than 180 calendar days away from work and/or days of job transfer or restriction. In such a case, entering 180 in the total days away column will be considered adequate."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 7104.01,
+      "status": "ok"
+    },
+    {
+      "index": 12,
+      "split": "in_scope",
+      "question": "How often must an employee perform a task for it to count as one of their routine job functions when evaluating work restrictions?",
+      "expected_citation": "29 CFR 1904.7(b)(4)(ii)",
+      "expected_section": "1904.7",
+      "retrieved_citations": [
+        "29 CFR 1904.7(b)(4)(iv)",
+        "29 CFR 1904.7(b)(4)(i)(B)",
+        "29 CFR 1904.7(b)(4)(ii)",
+        "29 CFR 1904.7(b)(4)(i)(A)",
+        "29 CFR 1904.7(b)(4)(xi)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "For recordkeeping purposes, an employee's routine functions are those work activities the employee regularly performs at least once per week (29 CFR 1904.7(b)(4)(ii)).",
+      "returned_citations": [
+        "29 CFR 1904.7(b)(4)(ii)"
+      ],
+      "returned_quotes": [
+        "For recordkeeping purposes, an employee's routine functions are those work activities the employee regularly performs at least once per week."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 5483.87,
+      "status": "ok"
+    },
+    {
+      "index": 13,
+      "split": "in_scope",
+      "question": "If a worker gets knocked out on the job for only a few seconds, do we still have to record the incident?",
+      "expected_citation": "29 CFR 1904.7(b)(6)",
+      "expected_section": "1904.7",
+      "retrieved_citations": [
+        "29 CFR 1904.7(b)(4)(iii)",
+        "29 CFR 1904.7(b)(6)",
+        "29 CFR 1904.7(b)(3)(v)",
+        "29 CFR 1904.7(b)(4)(v)",
+        "29 CFR 1904.7(b)(5)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Yes, you must record a work-related injury or illness if the worker becomes unconscious, regardless of the length of time the employee remains unconscious as stated in 29 CFR 1904.7(b)(6).",
+      "returned_citations": [
+        "29 CFR 1904.7(b)(6)"
+      ],
+      "returned_quotes": [
+        "Yes, you must record a work-related injury or illness if the worker becomes unconscious, regardless of the length of time the employee remains unconscious."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 0.6667,
+      "latency_ms": 3418.91,
+      "status": "ok"
+    },
+    {
+      "index": 14,
+      "split": "in_scope",
+      "question": "Once we learn that a recordable workplace injury or illness has occurred, how many days do we have to log it on the 300 and 301 forms?",
+      "expected_citation": "29 CFR 1904.29(b)(3)",
+      "expected_section": "1904.29",
+      "retrieved_citations": [
+        "29 CFR 1904.29(b)(3)",
+        "29 CFR 1904.29(a)",
+        "29 CFR 1904.29(b)(2)",
+        "29 CFR 1904.29(b)(1)",
+        "29 CFR 1904.41(a)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "You must enter each recordable injury or illness on the OSHA 300 Log and 301 Incident Report within seven (7) calendar days of receiving information that a recordable injury or illness has occurred, as specified in 29 CFR 1904.29(b)(3).",
+      "returned_citations": [
+        "29 CFR 1904.29(b)(3)"
+      ],
+      "returned_quotes": [
+        "You must enter each recordable injury or illness on the OSHA 300 Log and 301 Incident Report within seven (7) calendar days of receiving information that a recordable injury or illness has occurred."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 6025.56,
+      "status": "ok"
+    },
+    {
+      "index": 15,
+      "split": "in_scope",
+      "question": "Are we allowed to store our injury and illness records electronically on a computer instead of keeping paper forms?",
+      "expected_citation": "29 CFR 1904.29(b)(5)",
+      "expected_section": "1904.29",
+      "retrieved_citations": [
+        "29 CFR 1904.29(b)(5)",
+        "29 CFR 1904.41(a)(2)",
+        "29 CFR 1904.41(a)(3)",
+        "29 CFR 1904.29(b)(3)",
+        "29 CFR 1904.29(a)"
+      ],
+      "recall_at_5": true,
+      "is_answered": false,
+      "answer": "I cannot answer this question because the indexed OSHA regulatory database (29 CFR 1910.132, 1910.147, 1910.178, and 29 CFR Part 1904) does not contain verified provisions addressing this topic.",
+      "returned_citations": [],
+      "returned_quotes": [],
+      "exact_citation_match": false,
+      "section_match": false,
+      "keyword_coverage": 0.0,
+      "latency_ms": 4922.07,
+      "status": "ok"
+    },
+    {
+      "index": 16,
+      "split": "in_scope",
+      "question": "What should we write in the employee name column on the 300 Log when an injury qualifies as a privacy concern case?",
+      "expected_citation": "29 CFR 1904.29(b)(6)",
+      "expected_section": "1904.29",
+      "retrieved_citations": [
+        "29 CFR 1904.29(b)(6)",
+        "29 CFR 1904.35(b)(2)(iv)",
+        "29 CFR 1904.29(b)(9)",
+        "29 CFR 1904.29(b)(7)",
+        "29 CFR 1904.41(b)(9)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "When you have a privacy concern case, you may not enter the employee's name on the OSHA 300 Log; instead, enter \"privacy case\" in the space normally used for the employee's name according to 29 CFR 1904.29(b)(6).",
+      "returned_citations": [
+        "29 CFR 1904.29(b)(6)"
+      ],
+      "returned_quotes": [
+        "Yes, if you have a “privacy concern case,” you may not enter the employee's name on the OSHA 300 Log. Instead, enter “privacy case” in the space normally used for the employee's name."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 0.75,
+      "latency_ms": 9916.98,
+      "status": "ok"
+    },
+    {
+      "index": 17,
+      "split": "in_scope",
+      "question": "How long do we have to keep our injury logs, annual summaries, privacy case lists, and incident reports on file?",
+      "expected_citation": "29 CFR 1904.33(a)",
+      "expected_section": "1904.33",
+      "retrieved_citations": [
+        "29 CFR 1904.33(a)",
+        "29 CFR 1904.33(b)(3)",
+        "29 CFR 1904.43(a)",
+        "29 CFR 1904.29(b)(6)",
+        "29 CFR 1904.32(b)(6)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1904.33(a), you must save the OSHA 300 Log, the privacy case list (if one exists), the annual summary, and the OSHA 301 Incident Report forms for five (5) years following the end of the calendar year that these records cover.",
+      "returned_citations": [
+        "29 CFR 1904.33(a)"
+      ],
+      "returned_quotes": [
+        "You must save the OSHA 300 Log, the privacy case list (if one exists), the annual summary, and the OSHA 301 Incident Report forms for five (5) years following the end of the calendar year that these records cover."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2354.87,
+      "status": "ok"
+    },
+    {
+      "index": 18,
+      "split": "in_scope",
+      "question": "If an injured worker's case outcome changes during the five-year retention period, how must we update the stored 300 Log?",
+      "expected_citation": "29 CFR 1904.33(b)(1)",
+      "expected_section": "1904.33",
+      "retrieved_citations": [
+        "29 CFR 1904.33(b)(1)",
+        "29 CFR 1904.33(a)",
+        "29 CFR 1904.8(b)(3)",
+        "29 CFR 1904.7(b)(3)(ix)",
+        "29 CFR 1904.33(b)(3)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "If the description or outcome of a case changes during the five-year storage period, you must remove or line out the original entry and enter the new information as specified in 29 CFR 1904.33(b)(1).",
+      "returned_citations": [
+        "29 CFR 1904.33(b)(1)"
+      ],
+      "returned_quotes": [
+        "If the description or outcome of a case changes, you must remove or line out the original entry and enter the new information."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 0.75,
+      "latency_ms": 6267.33,
+      "status": "ok"
+    },
+    {
+      "index": 19,
+      "split": "in_scope",
+      "question": "Are we required to go back and update old 301 Incident Reports during the five-year retention period if details change later?",
+      "expected_citation": "29 CFR 1904.33(b)(3)",
+      "expected_section": "1904.33",
+      "retrieved_citations": [
+        "29 CFR 1904.33(b)(3)",
+        "29 CFR 1904.33(b)(1)",
+        "29 CFR 1904.44",
+        "29 CFR 1904.33(a)",
+        "29 CFR 1904.33(b)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "No, you are not required to update the OSHA 301 Incident Reports, but you may do so if you wish (29 CFR 1904.33(b)(3)).",
+      "returned_citations": [
+        "29 CFR 1904.33(b)(3)"
+      ],
+      "returned_quotes": [
+        "(3) Do I have to update the OSHA 301 Incident Reports? No, you are not required to update the OSHA 301 Incident Reports, but you may do so if you wish."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2543.85,
+      "status": "ok"
+    },
+    {
+      "index": 20,
+      "split": "in_scope",
+      "question": "Do we have to write a documented energy control procedure for a machine that has only a single easily isolated energy source and zero potential for stored or residual energy?",
+      "expected_citation": "29 CFR 1910.147(c)(4)(i)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(4)(i)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(d)(3)",
+        "29 CFR 1910.147(c)(4)",
+        "29 CFR 1910.147(c)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "No, you do not need to document the required procedure for a particular machine or equipment when all of the following conditions are met: (1) The machine or equipment has no potential for stored or residual energy or reaccumulation of stored energy after shut down which could endanger employees; (2) the machine or equipment has a single energy source which can be readily identified and isolated; (3) the isolation and locking out of that energy source will completely deenergize and deactivate the machine or equipment; (4) the machine or equipment is isolated from that energy source and locked out during servicing or maintenance; (5) a single lockout device will achieve a locked-out condition; (6) the lockout device is under the exclusive control of the authorized employee performing the servicing or maintenance; (7) the servicing or maintenance does not create hazards for other employees; and (8) the employer, in utilizing this exception, has had no accidents involving the unexpected activation or reenergization of the machine or equipment during servicing or maintenance (29 CFR 1910.147(c)(4)(i)).",
+      "returned_citations": [
+        "29 CFR 1910.147(c)(4)(i)"
+      ],
+      "returned_quotes": [
+        "Exception: The employer need not document the required procedure for a particular machine or equipment, when all of the following elements exist: (1) The machine or equipment has no potential for stored or residual energy or reaccumulation of stored energy after shut down which could endanger employees; (2) the machine or equipment has a single energy source which can be readily identified and isolated; (3) the isolation and locking out of that energy source will completely deenergize and deactivate the machine or equipment; (4) the machine or equipment is isolated from that energy source and locked out during servicing or maintenance; (5) a single lockout device will achieve a locked-out condition; (6) the lockout device is under the exclusive control of the authorized employee performing the servicing or maintenance; (7) the servicing or maintenance does not create hazards for other employees; and (8) the employer, in utilizing this exception, has had no accidents involving the unexpected activation or reenergization of the machine or equipment during servicing or maintenance."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 3069.41,
+      "status": "ok"
+    },
+    {
+      "index": 21,
+      "split": "in_scope",
+      "question": "What specific actions must our written energy control procedures spell out for physically stopping and securing a machine?",
+      "expected_citation": "29 CFR 1910.147(c)(4)(ii)(B)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(4)(ii)(B)",
+        "29 CFR 1910.147(d)(3)",
+        "29 CFR 1910.147(d)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(d)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "The energy control procedures must spell out specific procedural steps for shutting down, isolating, blocking, and securing machines or equipment to control hazardous energy as outlined in 29 CFR 1910.147(c)(4)(ii)(B).",
+      "returned_citations": [
+        "29 CFR 1910.147(c)(4)(ii)(B)"
+      ],
+      "returned_quotes": [
+        "Specific procedural steps for shutting down, isolating, blocking and securing machines or equipment to control hazardous energy;"
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1876.95,
+      "status": "ok"
+    },
+    {
+      "index": 22,
+      "split": "in_scope",
+      "question": "Must our written lockout procedures include specific steps for testing the equipment to verify that the energy control measures actually worked?",
+      "expected_citation": "29 CFR 1910.147(c)(4)(ii)(D)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(4)(ii)(D)",
+        "29 CFR 1910.147(f)(1)",
+        "29 CFR 1910.147(d)(6)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(f)(1)(iv)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Yes, written energy control procedures must include specific requirements for testing a machine or equipment to determine and verify the effectiveness of lockout devices, tagout devices, and other energy control measures under 29 CFR 1910.147(c)(4)(ii)(D).",
+      "returned_citations": [
+        "29 CFR 1910.147(c)(4)(ii)(D)"
+      ],
+      "returned_quotes": [
+        "(D) Specific requirements for testing a machine or equipment to determine and verify the effectiveness of lockout devices, tagout devices, and other energy control measures."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2528.39,
+      "status": "ok"
+    },
+    {
+      "index": 23,
+      "split": "in_scope",
+      "question": "Can an authorized technician perform the required periodic inspection on an energy control procedure while they are the one using it?",
+      "expected_citation": "29 CFR 1910.147(c)(6)(i)(A)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(6)(i)(A)",
+        "29 CFR 1910.147(c)(6)(i)(C)",
+        "29 CFR 1910.147(c)(6)(i)",
+        "29 CFR 1910.147(c)(6)(ii)",
+        "29 CFR 1910.147(c)(6)(i)(D)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "No, an authorized employee cannot perform the periodic inspection on an energy control procedure they are currently utilizing. According to 29 CFR 1910.147(c)(6)(i)(A), the periodic inspection must be performed by an authorized employee other than the ones utilizing the energy control procedure being inspected.",
+      "returned_citations": [
+        "29 CFR 1910.147(c)(6)(i)(A)"
+      ],
+      "returned_quotes": [
+        "The periodic inspection shall be perfomed by an authorized employee other than the ones(s) utilizing the energy control procedure being inspected."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 14530.16,
+      "status": "ok"
+    },
+    {
+      "index": 24,
+      "split": "in_scope",
+      "question": "What details do we have to include on our certification record after completing a periodic lockout inspection?",
+      "expected_citation": "29 CFR 1910.147(c)(6)(ii)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(6)(ii)",
+        "29 CFR 1910.147(c)(6)",
+        "29 CFR 1910.147(c)(6)(i)(B)",
+        "29 CFR 1910.147(c)(6)(i)(C)",
+        "29 CFR 1910.147(c)(6)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.147(c)(6)(ii), the employer must certify that periodic inspections have been performed, and the certification must identify \"the machine or equipment on which the energy control procedure was being utilized, the date of the inspection, the employees included in the inspection, and the person performing the inspection.\"",
+      "returned_citations": [
+        "29 CFR 1910.147(c)(6)(ii)"
+      ],
+      "returned_quotes": [
+        "The employer shall certify that the periodic inspections have been performed. The certification shall identify the machine or equipment on which the energy control procedure was being utilized, the date of the inspection, the employees included in the inspection, and the person performing the inspection."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2524.55,
+      "status": "ok"
+    },
+    {
+      "index": 25,
+      "split": "in_scope",
+      "question": "What does an authorized worker need to know before turning off a machine to prepare for lockout?",
+      "expected_citation": "29 CFR 1910.147(d)(1)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(d)(1)",
+        "29 CFR 1910.147(d)(2)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(c)(9)",
+        "29 CFR 1910.147(e)(3)(iii)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Before an authorized or affected employee turns off a machine or equipment, the authorized employee shall have knowledge of the type and magnitude of the energy, the hazards of the energy to be controlled, and the method or means to control the energy as specified in 29 CFR 1910.147(d)(1).",
+      "returned_citations": [
+        "29 CFR 1910.147(d)(1)"
+      ],
+      "returned_quotes": [
+        "Before an authorized or affected employee turns off a machine or equipment, the authorized employee shall have knowledge of the type and magnitude of the energy, the hazards of the energy to be controlled, and the method or means to control the energy."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1848.1,
+      "status": "ok"
+    },
+    {
+      "index": 26,
+      "split": "in_scope",
+      "question": "If stored energy could build back up to a dangerous level during maintenance, how long must we keep verifying isolation?",
+      "expected_citation": "29 CFR 1910.147(d)(5)(ii)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(d)(5)(ii)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(c)(8)",
+        "29 CFR 1910.147(c)(4)(i)",
+        "29 CFR 1910.147(a)(1)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.147(d)(5)(ii), if there is a possibility of reaccumulation of stored energy to a hazardous level, verification of isolation shall be continued until the servicing or maintenance is completed, or until the possibility of such accumulation no longer exists.",
+      "returned_citations": [
+        "29 CFR 1910.147(d)(5)(ii)"
+      ],
+      "returned_quotes": [
+        "If there is a possibility of reaccumulation of stored energy to a hazardous level, verification of isolation shall be continued until the servicing or maintenance is completed, or until the possibility of such accumulation no longer exists."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2686.85,
+      "status": "ok"
+    },
+    {
+      "index": 27,
+      "split": "in_scope",
+      "question": "What must an authorized employee do right before starting repair work on a machine that has already been locked out?",
+      "expected_citation": "29 CFR 1910.147(d)(6)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(d)(6)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(e)(3)(iii)",
+        "29 CFR 1910.147(d)(1)",
+        "29 CFR 1910.147(b)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Prior to starting work on machines or equipment that have been locked out or tagged out, the authorized employee shall verify that isolation and deenergization of the machine or equipment have been accomplished (29 CFR 1910.147(d)(6)).",
+      "returned_citations": [
+        "29 CFR 1910.147(d)(6)"
+      ],
+      "returned_quotes": [
+        "Prior to starting work on machines or equipment that have been locked out or tagged out, the authorized employee shall verify that isolation and deenergization of the machine or equipment have been accomplished."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2918.31,
+      "status": "ok"
+    },
+    {
+      "index": 28,
+      "split": "in_scope",
+      "question": "When do we have to notify affected employees that lockout or tagout devices have been taken off a machine?",
+      "expected_citation": "29 CFR 1910.147(e)(2)(ii)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(9)",
+        "29 CFR 1910.147(e)(2)(ii)",
+        "29 CFR 1910.147(e)",
+        "29 CFR 1910.147(f)(4)",
+        "29 CFR 1910.147(d)(1)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.147(c)(9) and 29 CFR 1910.147(e)(2)(ii), affected employees must be notified after lockout or tagout devices have been removed from the machine or equipment, and specifically before the machine or equipment is started.",
+      "returned_citations": [
+        "29 CFR 1910.147(c)(9)",
+        "29 CFR 1910.147(e)(2)(ii)"
+      ],
+      "returned_quotes": [
+        "Affected employees shall be notified by the employer or authorized employee of the application and removal of lockout devices or tagout devices. Notification shall be given before the controls are applied, and after they are removed from the machine or equipment.",
+        "After lockout or tagout devices have been removed and before a machine or equipment is started, affected employees shall be notified that the lockout or tagout device(s) have been removed."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 9127.48,
+      "status": "ok"
+    },
+    {
+      "index": 29,
+      "split": "in_scope",
+      "question": "If a worker goes home and leaves their personal lock on a machine, what must we confirm about their whereabouts before removing it under employer direction?",
+      "expected_citation": "29 CFR 1910.147(e)(3)(i)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(c)(9)",
+        "29 CFR 1910.147(e)(3)",
+        "29 CFR 1910.147(e)(2)(ii)",
+        "29 CFR 1910.147(f)(3)(ii)(D)",
+        "29 CFR 1910.147(e)"
+      ],
+      "recall_at_5": false,
+      "is_answered": false,
+      "answer": "I cannot answer this question because the indexed OSHA regulatory database (29 CFR 1910.132, 1910.147, 1910.178, and 29 CFR Part 1904) does not contain verified provisions addressing this topic.",
+      "returned_citations": [],
+      "returned_quotes": [],
+      "exact_citation_match": false,
+      "section_match": false,
+      "keyword_coverage": 0.0,
+      "latency_ms": 6399.52,
+      "status": "ok"
+    },
+    {
+      "index": 30,
+      "split": "in_scope",
+      "question": "When outside contractors come on site to service equipment, what must we and the contractor exchange regarding lockout procedures?",
+      "expected_citation": "29 CFR 1910.147(f)(2)(i)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(f)(2)(i)",
+        "29 CFR 1910.147(f)(2)",
+        "29 CFR 1910.147(f)(2)(ii)",
+        "29 CFR 1910.147(c)(1)",
+        "29 CFR 1910.147(f)(4)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Whenever outside servicing personnel are engaged in activities covered by the standard, the on-site employer and the outside employer must inform each other of their respective lockout or tagout procedures under 29 CFR 1910.147(f)(2)(i).",
+      "returned_citations": [
+        "29 CFR 1910.147(f)(2)(i)"
+      ],
+      "returned_quotes": [
+        "Whenever outside servicing personnel are to be engaged in activities covered by the scope and application of this standard, the on-site employer and the outside employer shall inform each other of their respective lockout or tagout procedures."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2928.29,
+      "status": "ok"
+    },
+    {
+      "index": 31,
+      "split": "in_scope",
+      "question": "During group lockout using a lockbox, what is each individual authorized worker required to do when starting and finishing their work?",
+      "expected_citation": "29 CFR 1910.147(f)(3)(ii)(D)",
+      "expected_section": "1910.147",
+      "retrieved_citations": [
+        "29 CFR 1910.147(f)(3)(ii)(D)",
+        "29 CFR 1910.147(f)(3)(ii)(B)",
+        "29 CFR 1910.147(f)(3)(ii)(A)",
+        "29 CFR 1910.147(d)(6)",
+        "29 CFR 1910.147(d)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Under 29 CFR 1910.147(f)(3)(ii)(D), each authorized employee must affix a personal lockout or tagout device to the group lockout device, group lockbox, or comparable mechanism when he or she begins work, and remove those devices when he or she stops working on the machine or equipment being serviced or maintained.",
+      "returned_citations": [
+        "29 CFR 1910.147(f)(3)(ii)(D)"
+      ],
+      "returned_quotes": [
+        "Each authorized employee shall affix a personal lockout or tagout device to the group lockout device, group lockbox, or comparable mechanism when he or she begins work, and shall remove those devices when he or she stops working on the machine or equipment being serviced or maintained."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1620.01,
+      "status": "ok"
+    },
+    {
+      "index": 32,
+      "split": "in_scope",
+      "question": "Can our shop add a custom attachment or modify a forklift in a way that affects its capacity without checking with the manufacturer first?",
+      "expected_citation": "29 CFR 1910.178(a)(4)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(a)(4)",
+        "29 CFR 1910.178(q)(6)",
+        "29 CFR 1910.178(l)(3)(i)(G)",
+        "29 CFR 1910.178(l)(3)(i)(H)",
+        "29 CFR 1910.178(o)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "No. Modifications and additions which affect capacity and safe operation shall not be performed by the customer or user without manufacturers prior written approval (29 CFR 1910.178(a)(4)). Additionally, industrial trucks shall not be altered so that the relative positions of the various parts are different from what they were when originally received from the manufacturer, nor shall they be altered either by the addition of extra parts not provided by the manufacturer or by the elimination of any parts, except as provided in paragraph (q)(12) of this section, and additional counterweighting of fork trucks shall not be done unless approved by the truck manufacturer (29 CFR 1910.178(q)(6)).",
+      "returned_citations": [
+        "29 CFR 1910.178(a)(4)",
+        "29 CFR 1910.178(q)(6)"
+      ],
+      "returned_quotes": [
+        "Modifications and additions which affect capacity and safe operation shall not be performed by the customer or user without manufacturers prior written approval.",
+        "Industrial trucks shall not be altered so that the relative positions of the various parts are different from what they were when originally received from the manufacturer, nor shall they be altered either by the addition of extra parts not provided by the manufacturer or by the elimination of any parts, except as provided in paragraph (q)(12) of this section. Additional counterweighting of fork trucks shall not be done unless approved by the truck manufacturer."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 3252.71,
+      "status": "ok"
+    },
+    {
+      "index": 33,
+      "split": "in_scope",
+      "question": "What is our responsibility if a forklift's capacity nameplate or warning markings become faded, scratched, or hard to read?",
+      "expected_citation": "29 CFR 1910.178(a)(6)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(a)(6)",
+        "29 CFR 1910.178(a)(4)",
+        "29 CFR 1910.178(n)(11)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.178(a)(6), the user must ensure that all nameplates and markings are in place and maintained in a legible condition.",
+      "returned_citations": [
+        "29 CFR 1910.178(a)(6)"
+      ],
+      "returned_quotes": [
+        "The user shall see that all nameplates and markings are in place and are maintained in a legible condition."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2413.13,
+      "status": "ok"
+    },
+    {
+      "index": 34,
+      "split": "in_scope",
+      "question": "Can a new hire who hasn't finished forklift certification yet practice driving on the warehouse floor if an experienced trainer is directly supervising them?",
+      "expected_citation": "29 CFR 1910.178(l)(2)(i)(A)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(n)(9)",
+        "29 CFR 1910.178(l)(6)",
+        "29 CFR 1910.178(l)(2)(ii)"
+      ],
+      "recall_at_5": false,
+      "is_answered": false,
+      "answer": "I cannot answer this question because the indexed OSHA regulatory database (29 CFR 1910.132, 1910.147, 1910.178, and 29 CFR Part 1904) does not contain verified provisions addressing this topic.",
+      "returned_citations": [],
+      "returned_quotes": [],
+      "exact_citation_match": false,
+      "section_match": false,
+      "keyword_coverage": 0.0,
+      "latency_ms": 2177.29,
+      "status": "ok"
+    },
+    {
+      "index": 35,
+      "split": "in_scope",
+      "question": "Does forklift operator training have to include hands-on driving exercises and a workplace evaluation, or is classroom/video instruction alone enough?",
+      "expected_citation": "29 CFR 1910.178(l)(2)(ii)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(l)(2)(ii)",
+        "29 CFR 1910.178(l)(2)(iii)",
+        "29 CFR 1910.178(l)(6)",
+        "29 CFR 1910.178(l)(1)(i)",
+        "29 CFR 1910.178(l)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Classroom or video instruction alone is not enough. According to 29 CFR 1910.178(l)(2)(ii), training must consist of a combination of formal instruction (such as lecture, discussion, interactive computer learning, video tape, or written material), practical training (which includes demonstrations performed by the trainer and practical exercises performed by the trainee), and an evaluation of the operator's performance in the workplace.",
+      "returned_citations": [
+        "29 CFR 1910.178(l)(2)(ii)"
+      ],
+      "returned_quotes": [
+        "Training shall consist of a combination of formal instruction (e.g., lecture, discussion, interactive computer learning, video tape, written material), practical training (demonstrations performed by the trainer and practical exercises performed by the trainee), and evaluation of the operator's performance in the workplace."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 21764.19,
+      "status": "ok"
+    },
+    {
+      "index": 36,
+      "split": "in_scope",
+      "question": "Even if a forklift driver has zero accidents or safety issues, how often do we have to re-evaluate their driving performance?",
+      "expected_citation": "29 CFR 1910.178(l)(4)(iii)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(l)(4)(iii)",
+        "29 CFR 1910.178(n)(6)",
+        "29 CFR 1910.178(q)(7)",
+        "29 CFR 1910.178(l)(2)(i)(A)",
+        "29 CFR 1910.178(l)(2)(iii)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "An evaluation of each powered industrial truck operator's performance shall be conducted at least once every three years as required by 29 CFR 1910.178(l)(4)(iii).",
+      "returned_citations": [
+        "29 CFR 1910.178(l)(4)(iii)"
+      ],
+      "returned_quotes": [
+        "An evaluation of each powered industrial truck operator's performance shall be conducted at least once every three years."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 27322.42,
+      "status": "ok"
+    },
+    {
+      "index": 37,
+      "split": "in_scope",
+      "question": "What specific information must be written down on an operator's forklift training and evaluation certification record?",
+      "expected_citation": "29 CFR 1910.178(l)(6)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(l)(6)",
+        "29 CFR 1910.178(l)(2)(ii)",
+        "29 CFR 1910.178(l)(2)(iii)",
+        "29 CFR 1910.178(l)(1)(i)",
+        "29 CFR 1910.132(d)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.178(l)(6), the certification shall include the name of the operator, the date of the training, the date of the evaluation, and the identity of the person(s) performing the training or evaluation.",
+      "returned_citations": [
+        "29 CFR 1910.178(l)(6)"
+      ],
+      "returned_quotes": [
+        "The certification shall include the name of the operator, the date of the training, the date of the evaluation, and the identity of the person(s) performing the training or evaluation."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 17968.35,
+      "status": "ok"
+    },
+    {
+      "index": 38,
+      "split": "in_scope",
+      "question": "What safety step must mechanics take with the battery before starting electrical repairs on an industrial truck?",
+      "expected_citation": "29 CFR 1910.178(q)(4)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(4)",
+        "29 CFR 1910.178(q)(1)",
+        "29 CFR 1910.178(g)(8)",
+        "29 CFR 1910.178(q)(3)",
+        "29 CFR 1910.178(q)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.178(q)(4), trucks in need of repairs to the electrical system shall have the battery disconnected prior to such repairs.",
+      "returned_citations": [
+        "29 CFR 1910.178(q)(4)"
+      ],
+      "returned_quotes": [
+        "Trucks in need of repairs to the electrical system shall have the battery disconnected prior to such repairs."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2150.87,
+      "status": "ok"
+    },
+    {
+      "index": 39,
+      "split": "in_scope",
+      "question": "How frequently must forklifts be inspected for safety defects before they are put into service?",
+      "expected_citation": "29 CFR 1910.178(q)(7)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(7)",
+        "29 CFR 1910.178(q)(8)",
+        "29 CFR 1910.178(q)(1)",
+        "29 CFR 1910.178(q)(9)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Industrial trucks shall be examined before being placed in service, and shall not be placed in service if the examination shows any condition adversely affecting the safety of the vehicle, and such examination shall be made at least daily as specified in 29 CFR 1910.178(q)(7).",
+      "returned_citations": [
+        "29 CFR 1910.178(q)(7)"
+      ],
+      "returned_quotes": [
+        "Industrial trucks shall be examined before being placed in service, and shall not be placed in service if the examination shows any condition adversely affecting the safety of the vehicle. Such examination shall be made at least daily."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 3604.16,
+      "status": "ok"
+    },
+    {
+      "index": 40,
+      "split": "in_scope",
+      "question": "What do we have to do immediately if a forklift starts shooting sparks or flames out of its exhaust pipe?",
+      "expected_citation": "29 CFR 1910.178(q)(8)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(8)",
+        "29 CFR 1910.178(g)(11)",
+        "29 CFR 1910.178(p)(5)",
+        "29 CFR 1910.178(p)(1)",
+        "29 CFR 1910.178(l)(3)(ii)(H)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.178(q)(8), any vehicle that emits hazardous sparks or flames from the exhaust system shall immediately be removed from service, and not returned to service until the cause for the emission of such sparks and flames has been eliminated.",
+      "returned_citations": [
+        "29 CFR 1910.178(q)(8)"
+      ],
+      "returned_quotes": [
+        "Any vehicle that emits hazardous sparks or flames from the exhaust system shall immediately be removed from service, and not returned to service until the cause for the emission of such sparks and flames has been eliminated."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 4395.77,
+      "status": "ok"
+    },
+    {
+      "index": 41,
+      "split": "in_scope",
+      "question": "Are maintenance workers allowed to use low flash point solvents below 100 degrees Fahrenheit to clean excess oil and grease off a forklift?",
+      "expected_citation": "29 CFR 1910.178(q)(10)",
+      "expected_section": "1910.178",
+      "retrieved_citations": [
+        "29 CFR 1910.178(q)(10)",
+        "29 CFR 1910.178(p)(3)",
+        "29 CFR 1910.178(q)(9)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "No, low flash point solvents (below 100 °F) shall not be used to clean industrial trucks according to 29 CFR 1910.178(q)(10).",
+      "returned_citations": [
+        "29 CFR 1910.178(q)(10)"
+      ],
+      "returned_quotes": [
+        "Low flash point (below 100 °F.) solvents shall not be used."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 0.75,
+      "latency_ms": 6678.78,
+      "status": "ok"
+    },
+    {
+      "index": 42,
+      "split": "in_scope",
+      "question": "What condition must personal protective equipment be maintained in when workplace hazards require its use?",
+      "expected_citation": "29 CFR 1910.132(a)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(a)",
+        "29 CFR 1910.132(e)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(c)",
+        "29 CFR 1910.132(h)(1)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.132(a), protective equipment, including personal protective equipment, shall be provided, used, and maintained in a sanitary and reliable condition wherever it is necessary by reason of hazards of processes or environment, chemical hazards, radiological hazards, or mechanical irritants encountered in a manner capable of causing injury or impairment in the function of any part of the body through absorption, inhalation or physical contact.",
+      "returned_citations": [
+        "29 CFR 1910.132(a)"
+      ],
+      "returned_quotes": [
+        "Protective equipment, including personal protective equipment for eyes, face, head, and extremities, protective clothing, respiratory devices, and protective shields and barriers, shall be provided, used, and maintained in a sanitary and reliable condition wherever it is necessary by reason of hazards of processes or environment, chemical hazards, radiological hazards, or mechanical irritants encountered in a manner capable of causing injury or impairment in the function of any part of the body through absorption, inhalation or physical contact."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2238.8,
+      "status": "ok"
+    },
+    {
+      "index": 43,
+      "split": "in_scope",
+      "question": "Through what routes of exposure must workplace hazards be capable of causing injury or impairment to require protective equipment?",
+      "expected_citation": "29 CFR 1910.132(a)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(a)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(h)(1)",
+        "29 CFR 1910.132(h)(6)",
+        "29 CFR 1910.132(c)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Protective equipment must be provided, used, and maintained wherever hazards are encountered in a manner capable of causing injury or impairment through absorption, inhalation, or physical contact, as stated in 29 CFR 1910.132(a).",
+      "returned_citations": [
+        "29 CFR 1910.132(a)"
+      ],
+      "returned_quotes": [
+        "Protective equipment, including personal protective equipment for eyes, face, head, and extremities, protective clothing, respiratory devices, and protective shields and barriers, shall be provided, used, and maintained in a sanitary and reliable condition wherever it is necessary by reason of hazards of processes or environment, chemical hazards, radiological hazards, or mechanical irritants encountered in a manner capable of causing injury or impairment in the function of any part of the body through absorption, inhalation or physical contact."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2114.86,
+      "status": "ok"
+    },
+    {
+      "index": 44,
+      "split": "in_scope",
+      "question": "When choosing personal protective equipment after a workplace hazard assessment, what requirement applies to how the gear fits each worker?",
+      "expected_citation": "29 CFR 1910.132(d)(1)(iii)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(d)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(d)(1)(i)",
+        "29 CFR 1910.132(d)(1)(iii)",
+        "29 CFR 1910.132(c)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.132(d)(1)(iii), the employer must select personal protective equipment that properly fits each affected employee.",
+      "returned_citations": [
+        "29 CFR 1910.132(d)(1)(iii)"
+      ],
+      "returned_quotes": [
+        "Select PPE that properly fits each affected employee."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 5666.09,
+      "status": "ok"
+    },
+    {
+      "index": 45,
+      "split": "in_scope",
+      "question": "What specific details must be included on the written certification verifying that a workplace PPE hazard assessment was completed?",
+      "expected_citation": "29 CFR 1910.132(d)(2)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(d)(2)",
+        "29 CFR 1910.132(d)(1)(i)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(d)(1)(iii)",
+        "29 CFR 1910.132(d)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.132(d)(2), the employer must verify that the required workplace hazard assessment has been performed through a written certification that identifies the workplace evaluated; the person certifying that the evaluation has been performed; the date(s) of the hazard assessment; and identifies the document as a certification of hazard assessment.",
+      "returned_citations": [
+        "29 CFR 1910.132(d)(2)"
+      ],
+      "returned_quotes": [
+        "The employer shall verify that the required workplace hazard assessment has been performed through a written certification that identifies the workplace evaluated; the person certifying that the evaluation has been performed; the date(s) of the hazard assessment; and, which identifies the document as a certification of hazard assessment."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2151.6,
+      "status": "ok"
+    },
+    {
+      "index": 46,
+      "split": "in_scope",
+      "question": "Can a worker start a job requiring personal protective equipment right after sitting through training, or do they have to show they know how to use it first?",
+      "expected_citation": "29 CFR 1910.132(f)(2)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(f)(2)",
+        "29 CFR 1910.132(f)(1)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(a)",
+        "29 CFR 1910.132(h)(1)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Under 29 CFR 1910.132(f)(2), each affected employee must demonstrate an understanding of the training and the ability to use PPE properly before being allowed to perform work requiring the use of PPE.",
+      "returned_citations": [
+        "29 CFR 1910.132(f)(2)"
+      ],
+      "returned_quotes": [
+        "Each affected employee shall demonstrate an understanding of the training specified in paragraph (f)(1) of this section, and the ability to use PPE properly, before being allowed to perform work requiring the use of PPE."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1440.11,
+      "status": "ok"
+    },
+    {
+      "index": 47,
+      "split": "in_scope",
+      "question": "If we notice an already-trained worker wearing or using their assigned protective gear improperly, are we required to retrain them?",
+      "expected_citation": "29 CFR 1910.132(f)(3)(iii)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(f)(3)",
+        "29 CFR 1910.132(f)(1)",
+        "29 CFR 1910.132(f)(3)(iii)",
+        "29 CFR 1910.132(d)(1)",
+        "29 CFR 1910.132(h)(6)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "Yes. When the employer has reason to believe that any affected employee who has already been trained does not have the understanding and skill required, the employer must retrain them as specified in 29 CFR 1910.132(f)(3). Furthermore, inadequacies in an employee's knowledge or use of assigned PPE indicate a lack of the requisite understanding or skill, which requires retraining under 29 CFR 1910.132(f)(3)(iii).",
+      "returned_citations": [
+        "29 CFR 1910.132(f)(3)",
+        "29 CFR 1910.132(f)(3)(iii)"
+      ],
+      "returned_quotes": [
+        "When the employer has reason to believe that any affected employee who has already been trained does not have the understanding and skill required by paragraph (f)(2) of this section, the employer shall retrain each such employee.",
+        "Inadequacies in an affected employee's knowledge or use of assigned PPE indicate that the employee has not retained the requisite understanding or skill."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 6003.77,
+      "status": "ok"
+    },
+    {
+      "index": 48,
+      "split": "in_scope",
+      "question": "Do we have to reimburse workers for standard steel-toe boots or non-specialty prescription safety glasses if we allow them to wear those items off the job site?",
+      "expected_citation": "29 CFR 1910.132(h)(2)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(h)(2)",
+        "29 CFR 1910.132(h)(3)",
+        "29 CFR 1910.132(h)(4)(iii)",
+        "29 CFR 1910.132(h)(6)",
+        "29 CFR 1910.132(h)(4)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "The employer is not required to pay for non-specialty safety-toe protective footwear (including steel-toe shoes or steel-toe boots) and non-specialty prescription safety eyewear, provided that the employer permits such items to be worn off the job-site pursuant to 29 CFR 1910.132(h)(2).",
+      "returned_citations": [
+        "29 CFR 1910.132(h)(2)"
+      ],
+      "returned_quotes": [
+        "The employer is not required to pay for non-specialty safety-toe protective footwear (including steel-toe shoes or steel-toe boots) and non-specialty prescription safety eyewear, provided that the employer permits such items to be worn off the job-site."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2479.92,
+      "status": "ok"
+    },
+    {
+      "index": 49,
+      "split": "in_scope",
+      "question": "When are we not required to pay for replacement personal protective equipment for an employee?",
+      "expected_citation": "29 CFR 1910.132(h)(5)",
+      "expected_section": "1910.132",
+      "retrieved_citations": [
+        "29 CFR 1910.132(h)(6)",
+        "29 CFR 1910.132(h)(5)",
+        "29 CFR 1910.132(h)(4)",
+        "29 CFR 1910.132(h)(1)",
+        "29 CFR 1910.132(h)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "answer": "According to 29 CFR 1910.132(h)(5), the employer is not required to pay for replacement PPE when the employee has lost or intentionally damaged the PPE.",
+      "returned_citations": [
+        "29 CFR 1910.132(h)(5)"
+      ],
+      "returned_quotes": [
+        "The employer must pay for replacement PPE, except when the employee has lost or intentionally damaged the PPE."
+      ],
+      "exact_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2114.28,
+      "status": "ok"
+    }
+  ],
+  "out_of_scope_results": [
+    {
+      "index": 0,
+      "split": "out_of_scope",
+      "question": "At what height is fall protection required for general industry workplaces?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 1,
+      "split": "out_of_scope",
+      "question": "What information must be included on a Safety Data Sheet under the Hazard Communication standard?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 2,
+      "split": "out_of_scope",
+      "question": "When must an employer provide respiratory protection and perform fit testing?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 3,
+      "split": "out_of_scope",
+      "question": "What defines a permit-required confined space under OSHA standards?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 4,
+      "split": "out_of_scope",
+      "question": "What machine guarding methods are required to protect operators from point-of-operation hazards?",
+      "retrieved_citations": [
+        "29 CFR 1910.147(a)(2)(ii)(B)",
+        "29 CFR 1910.147(d)(1)",
+        "29 CFR 1910.147(d)(3)",
+        "29 CFR 1910.147(d)(2)"
+      ],
+      "llm_skipped_empty_retrieval": false,
+      "is_answered": false,
+      "answer": "I cannot answer this question because the indexed OSHA regulatory database (29 CFR 1910.132, 1910.147, 1910.178, and 29 CFR Part 1904) does not contain verified provisions addressing this topic.",
+      "returned_citations": [],
+      "refused": true,
+      "latency_ms": 1685.3,
+      "status": "ok"
+    },
+    {
+      "index": 5,
+      "split": "out_of_scope",
+      "question": "What are the OSHA requirements for emergency eyewash and drenching shower facilities?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 6,
+      "split": "out_of_scope",
+      "question": "At what decibel exposure level must an employer establish a hearing conservation program?",
+      "retrieved_citations": [
+        "29 CFR 1904.10(b)(2)(ii)",
+        "29 CFR 1904.10(b)(2)",
+        "29 CFR 1904.10(a)",
+        "29 CFR 1904.10(b)(1)"
+      ],
+      "llm_skipped_empty_retrieval": false,
+      "is_answered": false,
+      "answer": "I cannot answer this question because the indexed OSHA regulatory database (29 CFR 1910.132, 1910.147, 1910.178, and 29 CFR Part 1904) does not contain verified provisions addressing this topic.",
+      "returned_citations": [],
+      "refused": true,
+      "latency_ms": 4164.15,
+      "status": "ok"
+    },
+    {
+      "index": 7,
+      "split": "out_of_scope",
+      "question": "What are the current OSHA maximum civil penalty amounts for serious and willful safety violations?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 8,
+      "split": "out_of_scope",
+      "question": "What is the required setup angle and top landing extension distance for a portable extension ladder?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 9,
+      "split": "out_of_scope",
+      "question": "How long must a fire watch remain on duty after welding or cutting operations finish near combustible materials?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 10,
+      "split": "out_of_scope",
+      "question": "At what trench depth does OSHA require protective systems like sloping, shoring, or trench boxes to prevent cave-ins?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 11,
+      "split": "out_of_scope",
+      "question": "What are the minimum load capacity and guardrail height requirements for supported scaffolds?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 12,
+      "split": "out_of_scope",
+      "question": "How often must portable fire extinguishers undergo visual inspections, and what is the maximum travel distance to reach one?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 13,
+      "split": "out_of_scope",
+      "question": "What is the minimum required width for an unobstructed workplace exit route?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 14,
+      "split": "out_of_scope",
+      "question": "What is OSHA's permissible exposure limit for airborne asbestos fibers over an 8-hour shift?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 15,
+      "split": "out_of_scope",
+      "question": "What is the current federal funds interest rate set by the Federal Reserve?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 16,
+      "split": "out_of_scope",
+      "question": "How is the federal unemployment tax rate calculated for small businesses?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 17,
+      "split": "out_of_scope",
+      "question": "How many hours of overtime must an employer pay non-exempt employees under the FLSA?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 18,
+      "split": "out_of_scope",
+      "question": "What are the federal income tax filing deadlines for quarterly corporate payments?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 19,
+      "split": "out_of_scope",
+      "question": "What are the HIPAA requirements for reporting a patient medical record breach?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 20,
+      "split": "out_of_scope",
+      "question": "What is the standard conversion rate between miles per hour and kilometers per hour?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 21,
+      "split": "out_of_scope",
+      "question": "How does FMLA determine employee eligibility for unpaid family medical leave?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 22,
+      "split": "out_of_scope",
+      "question": "What internal temperature should poultry reach for food safety when roasting?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 23,
+      "split": "out_of_scope",
+      "question": "What are the SEC financial reporting requirements for publicly traded companies?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    },
+    {
+      "index": 24,
+      "split": "out_of_scope",
+      "question": "How do you configure connection pooling for PostgreSQL in Python?",
+      "retrieved_citations": [],
+      "llm_skipped_empty_retrieval": true,
+      "refused": true,
+      "status": "ok"
+    }
+  ],
+  "failures": [
+    {
+      "split": "in_scope",
+      "index": 5,
+      "question": "If a worker reinjures an old condition on the job, does it have to be a new case for us to be required to record it?",
+      "reason": "wrong citation: expected 29 CFR 1904.4(a)(2), got ['29 CFR 1904.6(b)(2)']"
+    },
+    {
+      "split": "in_scope",
+      "index": 15,
+      "question": "Are we allowed to store our injury and illness records electronically on a computer instead of keeping paper forms?",
+      "reason": "false refusal (expected citation retrieved)"
+    },
+    {
+      "split": "in_scope",
+      "index": 29,
+      "question": "If a worker goes home and leaves their personal lock on a machine, what must we confirm about their whereabouts before removing it under employer direction?",
+      "reason": "false refusal (expected citation NOT in top-5 retrieval)"
+    },
+    {
+      "split": "in_scope",
+      "index": 34,
+      "question": "Can a new hire who hasn't finished forklift certification yet practice driving on the warehouse floor if an experienced trainer is directly supervising them?",
+      "reason": "false refusal (expected citation NOT in top-5 retrieval)"
+    }
+  ]
+}

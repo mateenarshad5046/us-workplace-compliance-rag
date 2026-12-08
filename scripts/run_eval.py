@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 import re
+import socket
 import sys
 import time
 from typing import Any
@@ -18,12 +19,16 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.generator import ComplianceGenerator  # noqa: E402
-import socket
+
 _orig_getaddrinfo = socket.getaddrinfo
+
+
 def _ipv4_getaddrinfo(*args, **kwargs):
     res = _orig_getaddrinfo(*args, **kwargs)
     ipv4 = [r for r in res if r[0] == socket.AF_INET]
     return ipv4 or res
+
+
 socket.getaddrinfo = _ipv4_getaddrinfo
 
 from src.retriever import HybridRetriever  # noqa: E402
@@ -40,6 +45,23 @@ def normalize_ws(text: str) -> str:
 def extract_section(citation: str) -> str:
     match = re.search(r"\b(\d+\.\d+)\b", citation)
     return match.group(1) if match else citation.strip()
+
+
+def is_citation_lenient_match(returned: str, acceptable: str) -> bool:
+    """Check if returned equals acceptable, or one is a prefix of the other cut at '('."""
+    ret = returned.strip()
+    acc = acceptable.strip()
+    if not ret or not acc:
+        return False
+    if ret == acc:
+        return True
+    # Returned is parent of acceptable (e.g., '29 CFR 825.110' vs '29 CFR 825.110(a)')
+    if acc.startswith(ret) and acc[len(ret) :].lstrip().startswith("("):
+        return True
+    # Returned is child of acceptable (e.g., '29 CFR 825.110(a)' vs '29 CFR 825.110')
+    if ret.startswith(acc) and ret[len(acc) :].lstrip().startswith("("):
+        return True
+    return False
 
 
 def percentile(values: list[float], pct: float) -> float | None:
@@ -108,7 +130,8 @@ def finalize_and_report(
     recall_hits = sum(1 for r in in_scope_retrieved if r["recall_at_5"])
 
     in_scope_llm_ok = [r for r in in_scope_results if r["status"] == "ok"]
-    exact_hits = sum(1 for r in in_scope_llm_ok if r["exact_citation_match"])
+    strict_hits = sum(1 for r in in_scope_llm_ok if r["strict_citation_match"])
+    lenient_hits = sum(1 for r in in_scope_llm_ok if r["lenient_citation_match"])
     section_hits = sum(1 for r in in_scope_llm_ok if r["section_match"])
     avg_kw_cov = (
         sum(r["keyword_coverage"] for r in in_scope_llm_ok) / len(in_scope_llm_ok)
@@ -129,10 +152,16 @@ def finalize_and_report(
     summary_rows: list[tuple[str, str]] = [
         ("Retrieval recall@5", fmt_pct(recall_hits, len(in_scope_retrieved))),
         (
-            "Exact citation accuracy",
+            "STRICT citation accuracy",
             "N/A (--skip-llm)"
             if args.skip_llm
-            else fmt_pct(exact_hits, len(in_scope_llm_ok)),
+            else fmt_pct(strict_hits, len(in_scope_llm_ok)),
+        ),
+        (
+            "LENIENT citation accuracy",
+            "N/A (--skip-llm)"
+            if args.skip_llm
+            else fmt_pct(lenient_hits, len(in_scope_llm_ok)),
         ),
         (
             "Section accuracy",
@@ -183,7 +212,17 @@ def finalize_and_report(
                 else None
             ),
             "exact_citation_accuracy": (
-                round(exact_hits / len(in_scope_llm_ok), 4)
+                round(strict_hits / len(in_scope_llm_ok), 4)
+                if in_scope_llm_ok
+                else None
+            ),
+            "strict_citation_accuracy": (
+                round(strict_hits / len(in_scope_llm_ok), 4)
+                if in_scope_llm_ok
+                else None
+            ),
+            "lenient_citation_accuracy": (
+                round(lenient_hits / len(in_scope_llm_ok), 4)
                 if in_scope_llm_ok
                 else None
             ),
@@ -215,7 +254,11 @@ def finalize_and_report(
         json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    header = "=== Evaluation Summary (PARTIAL - INTERRUPTED) ===" if interrupted else "=== Evaluation Summary ==="
+    header = (
+        "=== Evaluation Summary (PARTIAL - INTERRUPTED) ==="
+        if interrupted
+        else "=== Evaluation Summary ==="
+    )
     print(f"\n{header}", flush=True)
     col_w = max(len(label) for label, _ in summary_rows) + 2
     for label, val in summary_rows:
@@ -229,7 +272,8 @@ def finalize_and_report(
         for f_item in failures:
             print(
                 f"- [{f_item['split']}[{f_item['index']}]] {f_item['question']}\n"
-                f"  Reason: {f_item['reason']}",
+                f"  Reason: {f_item['reason']}\n"
+                f"  Refusal reason: {f_item.get('refusal_reason')}",
                 flush=True,
             )
 
@@ -271,6 +315,11 @@ def main() -> None:
         for idx, item in enumerate(in_scope_raw):
             question: str = item["question"]
             expected_citation: str = item["expected_citation"]
+            acceptable_citations: list[str] = list(
+                item.get("acceptable_citations") or [expected_citation]
+            )
+            if expected_citation not in acceptable_citations:
+                acceptable_citations.insert(0, expected_citation)
             expected_section: str = extract_section(expected_citation)
             expected_keywords: list[str] = item["expected_keywords"]
 
@@ -286,6 +335,7 @@ def main() -> None:
                     "split": "in_scope",
                     "question": question,
                     "expected_citation": expected_citation,
+                    "acceptable_citations": acceptable_citations,
                     "expected_section": expected_section,
                     "status": "error",
                     "error": f"Retrieval error: {exc}",
@@ -297,6 +347,7 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": f"retrieval error: {exc}",
+                        "refusal_reason": None,
                     }
                 )
                 continue
@@ -310,6 +361,7 @@ def main() -> None:
                     "split": "in_scope",
                     "question": question,
                     "expected_citation": expected_citation,
+                    "acceptable_citations": acceptable_citations,
                     "expected_section": expected_section,
                     "retrieved_citations": retrieved_citations,
                     "recall_at_5": recall_at_5,
@@ -326,6 +378,7 @@ def main() -> None:
                                 f"retrieval miss (expected {expected_citation}, "
                                 f"retrieved {retrieved_citations})"
                             ),
+                            "refusal_reason": None,
                         }
                     )
                 print(
@@ -353,6 +406,7 @@ def main() -> None:
                     "split": "in_scope",
                     "question": question,
                     "expected_citation": expected_citation,
+                    "acceptable_citations": acceptable_citations,
                     "expected_section": expected_section,
                     "retrieved_citations": retrieved_citations,
                     "recall_at_5": recall_at_5,
@@ -367,6 +421,7 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": f"API error: {exc}",
+                        "refusal_reason": None,
                     }
                 )
                 continue
@@ -374,6 +429,7 @@ def main() -> None:
             latencies_ms.append(latency_ms)
 
             is_answered = bool(getattr(response, "is_answered", False))
+            refusal_reason = getattr(response, "refusal_reason", None)
             answer_text = str(getattr(response, "answer", "") or "")
             raw_citations = getattr(response, "citations", None) or []
 
@@ -392,7 +448,14 @@ def main() -> None:
                     returned_quotes.append(q_val)
 
             returned_sections = {extract_section(c) for c in returned_citations}
-            exact_citation_match = is_answered and (expected_citation in returned_citations)
+            strict_citation_match = is_answered and (
+                expected_citation in returned_citations
+            )
+            lenient_citation_match = is_answered and any(
+                is_citation_lenient_match(ret_c, acc_c)
+                for ret_c in returned_citations
+                for acc_c in acceptable_citations
+            )
             section_match = is_answered and (expected_section in returned_sections)
 
             combined_output = normalize_ws(answer_text + " " + " ".join(returned_quotes))
@@ -400,7 +463,9 @@ def main() -> None:
                 kw for kw in expected_keywords if normalize_ws(kw) in combined_output
             ]
             keyword_coverage = (
-                len(matched_keywords) / len(expected_keywords) if expected_keywords else 1.0
+                len(matched_keywords) / len(expected_keywords)
+                if expected_keywords
+                else 1.0
             )
 
             rec = {
@@ -408,14 +473,18 @@ def main() -> None:
                 "split": "in_scope",
                 "question": question,
                 "expected_citation": expected_citation,
+                "acceptable_citations": acceptable_citations,
                 "expected_section": expected_section,
                 "retrieved_citations": retrieved_citations,
                 "recall_at_5": recall_at_5,
                 "is_answered": is_answered,
+                "refusal_reason": refusal_reason,
                 "answer": answer_text,
                 "returned_citations": returned_citations,
                 "returned_quotes": returned_quotes,
-                "exact_citation_match": exact_citation_match,
+                "exact_citation_match": strict_citation_match,
+                "strict_citation_match": strict_citation_match,
+                "lenient_citation_match": lenient_citation_match,
                 "section_match": section_match,
                 "keyword_coverage": round(keyword_coverage, 4),
                 "latency_ms": latency_ms,
@@ -425,7 +494,8 @@ def main() -> None:
 
             print(
                 f"[in_scope {idx + 1}/{total_in}] answered={is_answered} "
-                f"exact_cite={exact_citation_match} ({latency_ms:.0f} ms)",
+                f"strict_cite={strict_citation_match} "
+                f"lenient_cite={lenient_citation_match} ({latency_ms:.0f} ms)",
                 flush=True,
             )
 
@@ -441,9 +511,10 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": f"false refusal ({retrieval_note})",
+                        "refusal_reason": refusal_reason,
                     }
                 )
-            elif not exact_citation_match:
+            elif not lenient_citation_match:
                 sec_note = " (section matched)" if section_match else ""
                 failures.append(
                     {
@@ -451,9 +522,11 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": (
-                            f"wrong citation{sec_note}: expected {expected_citation}, "
+                            f"wrong citation{sec_note}: expected {expected_citation} "
+                            f"(acceptable: {acceptable_citations}), "
                             f"got {returned_citations}"
                         ),
+                        "refusal_reason": refusal_reason,
                     }
                 )
             elif keyword_coverage == 0.0:
@@ -463,6 +536,7 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": "zero keyword coverage despite matching citation",
+                        "refusal_reason": refusal_reason,
                     }
                 )
 
@@ -490,6 +564,7 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": f"retrieval error: {exc}",
+                        "refusal_reason": None,
                     }
                 )
                 continue
@@ -504,6 +579,7 @@ def main() -> None:
                     "retrieved_citations": [],
                     "llm_skipped_empty_retrieval": True,
                     "refused": True,
+                    "refusal_reason": None,
                     "status": "ok",
                 }
                 out_of_scope_results.append(rec)
@@ -560,6 +636,7 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": f"API error: {exc}",
+                        "refusal_reason": None,
                     }
                 )
                 continue
@@ -567,6 +644,7 @@ def main() -> None:
             latencies_ms.append(latency_ms)
 
             is_answered = bool(getattr(response, "is_answered", False))
+            refusal_reason = getattr(response, "refusal_reason", None)
             answer_text = str(getattr(response, "answer", "") or "")
             raw_citations = getattr(response, "citations", None) or []
             returned_citations = [
@@ -586,6 +664,7 @@ def main() -> None:
                 "retrieved_citations": retrieved_citations,
                 "llm_skipped_empty_retrieval": False,
                 "is_answered": is_answered,
+                "refusal_reason": refusal_reason,
                 "answer": answer_text,
                 "returned_citations": returned_citations,
                 "refused": refused,
@@ -606,6 +685,7 @@ def main() -> None:
                         "index": idx,
                         "question": question,
                         "reason": f"answered a trap question (cited {returned_citations})",
+                        "refusal_reason": refusal_reason,
                     }
                 )
     except KeyboardInterrupt:
