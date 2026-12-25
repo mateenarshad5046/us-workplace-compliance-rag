@@ -472,5 +472,224 @@
       "lost",
       "intentionally damaged"
     ]
+  },
+  {
+    "question": "If our small crew stayed at 10 people or less all last year, do we still have to tell OSHA if someone dies or loses an eye on the job?",
+    "expected_citation": "29 CFR 1904.1(a)(1)",
+    "expected_keywords": [
+      "10 or fewer",
+      "last calendar year",
+      "report",
+      "fatality",
+      "loss of an eye"
+    ]
+  },
+  {
+    "question": "We only have 8 workers at this specific job site, though the main company has more across other locations—do we count just our site for the size exemption?",
+    "expected_citation": "29 CFR 1904.1(b)(1)",
+    "expected_keywords": [
+      "partial exemption",
+      "size",
+      "entire company",
+      "individual business establishment"
+    ]
+  },
+  {
+    "question": "How do I figure out our headcount from last year to see if we're too small to need to keep injury logs?",
+    "expected_citation": "29 CFR 1904.1(b)(2)",
+    "expected_keywords": [
+      "peak employment",
+      "last calendar year",
+      "no more than 10",
+      "partial exemption"
+    ]
+  },
+  {
+    "question": "We run a small business that is in an exempt industry. Do we still have to tell OSHA if a worker is killed or loses an eye?",
+    "expected_citation": "29 CFR 1904.2(a)(1)",
+    "expected_keywords": [
+      "appendix A",
+      "do not need to keep OSHA injury and illness records",
+      "all employers must report"
+    ]
+  },
+  {
+    "question": "Our company has a warehouse and a sales office, and the office's industry is exempt. Does that exemption cover the whole company or just that location?",
+    "expected_citation": "29 CFR 1904.2(b)(1)",
+    "expected_keywords": [
+      "individual business establishments"
+    ]
+  },
+  {
+    "question": "Does a needlestick from a needle that was used on another person have to go on our injury log?",
+    "expected_citation": "29 CFR 1904.8(a)",
+    "expected_keywords": [
+      "needlestick",
+      "blood",
+      "OSHA 300 Log"
+    ]
+  },
+  {
+    "question": "A worker got a scratch from a clean tool. Do we have to record every cut and scratch on the 300 log?",
+    "expected_citation": "29 CFR 1904.8(b)(2)",
+    "expected_keywords": [
+      "only if they are work-related",
+      "contamination",
+      "blood or other potentially infectious material"
+    ]
+  },
+  {
+    "question": "Blood splashed on a worker's face but nothing cut his skin. When do we have to record that?",
+    "expected_citation": "29 CFR 1904.8(b)(4)(i)",
+    "expected_keywords": [
+      "diagnosis of a bloodborne illness",
+      "hepatitis"
+    ]
+  },
+  {
+    "question": "A worker's hearing test shows a possible loss. Can we retest first before we record it?",
+    "expected_citation": "29 CFR 1904.10(b)(4)",
+    "expected_keywords": [
+      "within 30 days",
+      "retest",
+      "not required to record"
+    ]
+  },
+  {
+    "question": "Are we allowed to adjust a worker's hearing test results for age when checking for a hearing shift?",
+    "expected_citation": "29 CFR 1904.10(b)(3)",
+    "expected_keywords": [
+      "age adjust",
+      "Tables F-1 or F-2"
+    ]
+  },
+  {
+    "question": "Do we need a separate injury log for each of our work sites?",
+    "expected_citation": "29 CFR 1904.30(a)",
+    "expected_keywords": [
+      "separate OSHA 300 Log",
+      "each establishment",
+      "one year or longer"
+    ]
+  },
+  {
+    "question": "We have a temporary job site that will only last six months. Do we need its own separate log?",
+    "expected_citation": "29 CFR 1904.30(b)(1)",
+    "expected_keywords": [
+      "short-term establishments",
+      "do not have to keep a separate OSHA 300 Log"
+    ]
+  },
+  {
+    "question": "If we keep all our injury records at headquarters, how fast must a site send us the details of a new injury?",
+    "expected_citation": "29 CFR 1904.30(b)(2)(i)",
+    "expected_keywords": [
+      "seven (7) calendar days",
+      "central location"
+    ]
+  },
+  {
+    "question": "By what date do we have to post our yearly injury summary, and how long does it have to stay up?",
+    "expected_citation": "29 CFR 1904.32(b)(6)",
+    "expected_keywords": [
+      "February 1",
+      "April 30"
+    ]
+  },
+  {
+    "question": "We had no recordable injuries this year. Do we still fill out the annual summary?",
+    "expected_citation": "29 CFR 1904.32(b)(2)(i)",
+    "expected_keywords": [
+      "no recordable cases",
+      "enter zeros"
+    ]
+  },
+  {
+    "question": "What does the company executive who signs the annual injury summary have to certify?",
+    "expected_citation": "29 CFR 1904.32(b)(3)",
+    "expected_keywords": [
+      "company executive",
+      "reasonably believes",
+      "correct and complete"
+    ]
+  },
+  {
+    "question": "We just bought a factory. Are we responsible for its injury records from before we owned it?",
+    "expected_citation": "29 CFR 1904.34",
+    "expected_keywords": [
+      "changes ownership",
+      "only for that period of the year",
+      "transfer the part 1904 records"
+    ]
+  },
+  {
+    "question": "Can our injury reporting rules be so strict that workers feel afraid to report an injury?",
+    "expected_citation": "29 CFR 1904.35(b)(1)(i)",
+    "expected_keywords": [
+      "reasonable procedure",
+      "deter or discourage"
+    ]
+  },
+  {
+    "question": "Can we remove employee names from the 300 log before giving a copy to a worker?",
+    "expected_citation": "29 CFR 1904.35(b)(2)(iv)",
+    "expected_keywords": [
+      "must leave the names on the 300 Log"
+    ]
+  },
+  {
+    "question": "A hurt worker asks for a copy of his own incident report. How fast do we have to give it to him?",
+    "expected_citation": "29 CFR 1904.35(b)(2)(v)(A)",
+    "expected_keywords": [
+      "OSHA 301 Incident Report",
+      "end of the next business day"
+    ]
+  },
+  {
+    "question": "Can we charge a worker for a copy of the injury log the first time he asks?",
+    "expected_citation": "29 CFR 1904.35(b)(2)(vi)",
+    "expected_keywords": [
+      "may not charge",
+      "first time"
+    ]
+  },
+  {
+    "question": "Does the law protect a worker who files a safety complaint or asks to see injury records from being punished?",
+    "expected_citation": "29 CFR 1904.36",
+    "expected_keywords": [
+      "safety and health complaint",
+      "access to the part 1904 records"
+    ]
+  },
+  {
+    "question": "An OSHA inspector asks to see our injury records. How long do we have to hand them over?",
+    "expected_citation": "29 CFR 1904.40(a)",
+    "expected_keywords": [
+      "four (4) business hours"
+    ]
+  },
+  {
+    "question": "By what date each year must large establishments send their injury summary data to OSHA electronically?",
+    "expected_citation": "29 CFR 1904.41(c)",
+    "expected_keywords": [
+      "March 2",
+      "year after the calendar year"
+    ]
+  },
+  {
+    "question": "Do part-time and seasonal workers count when we work out whether we must submit data to OSHA electronically?",
+    "expected_citation": "29 CFR 1904.41(b)(2)",
+    "expected_keywords": [
+      "counts as one employee",
+      "part-time",
+      "seasonal"
+    ]
+  },
+  {
+    "question": "We are in a state-plan state. Do we still have to submit injury data to OSHA electronically?",
+    "expected_citation": "29 CFR 1904.41(b)(7)",
+    "expected_keywords": [
+      "State Plan States"
+    ]
   }
 ]

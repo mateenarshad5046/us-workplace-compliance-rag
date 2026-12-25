@@ -1,0 +1,404 @@
+{
+  "timestamp": "20261225_174958",
+  "interrupted": true,
+  "config": {
+    "skip_llm": false,
+    "limit": null,
+    "sleep": 6.0
+  },
+  "summary": {
+    "retrieval_recall_at_5": 1.0,
+    "exact_citation_accuracy": 1.0,
+    "strict_citation_accuracy": 1.0,
+    "lenient_citation_accuracy": 1.0,
+    "section_accuracy": 1.0,
+    "avg_keyword_coverage": 0.9773,
+    "false_refusal_rate_in_scope": 0.0,
+    "refusal_rate_out_of_scope": null,
+    "latency_p50_ms": 1774.47,
+    "latency_p95_ms": 5308.99,
+    "error_count": 0
+  },
+  "in_scope_results": [
+    {
+      "index": 0,
+      "split": "in_scope",
+      "question": "How quickly do we have to notify OSHA if an employee dies from a work-related incident?",
+      "expected_citation": "29 CFR 1904.39(a)(1)",
+      "acceptable_citations": [
+        "29 CFR 1904.39(a)(1)"
+      ],
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(a)(1)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(a)(3)(i)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "Within eight (8) hours after the death of any employee as a result of a work-related incident, you must report the fatality to the Occupational Safety and Health Administration (OSHA), U.S. Department of Labor as specified in 29 CFR 1904.39(a)(1).",
+      "returned_citations": [
+        "29 CFR 1904.39(a)(1)"
+      ],
+      "returned_quotes": [
+        "Within eight (8) hours after the death of any employee as a result of a work-related incident, you must report the fatality to the Occupational Safety and Health Administration (OSHA), U.S. Department of Labor."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1774.47,
+      "status": "ok"
+    },
+    {
+      "index": 1,
+      "split": "in_scope",
+      "question": "What is the deadline for reporting an employee's amputation, eye loss, or in-patient hospitalization after a workplace incident?",
+      "expected_citation": "29 CFR 1904.39(a)(2)",
+      "acceptable_citations": [
+        "29 CFR 1904.39(a)(2)"
+      ],
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(b)(7)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(2)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "Within twenty-four (24) hours after the in-patient hospitalization of one or more employees or an employee's amputation or an employee's loss of an eye, as a result of a work-related incident, you must report the in-patient hospitalization, amputation, or loss of an eye to OSHA (29 CFR 1904.39(a)(2)). Furthermore, if you do not learn about the event right away, you must make the report to OSHA within twenty-four (24) hours after the in-patient hospitalization, amputation, or loss of an eye is reported to you or to any of your agent(s) (29 CFR 1904.39(b)(7)), or after you or any of your agent(s) learn that the event was the result of a work-related incident (29 CFR 1904.39(b)(8)).",
+      "returned_citations": [
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(b)(7)",
+        "29 CFR 1904.39(b)(8)"
+      ],
+      "returned_quotes": [
+        "Within twenty-four (24) hours after the in-patient hospitalization of one or more employees or an employee's amputation or an employee's loss of an eye, as a result of a work-related incident, you must report the in-patient hospitalization, amputation, or loss of an eye to OSHA.",
+        "If you do not learn about a reportable fatality, in-patient hospitalization, amputation, or loss of an eye at the time it takes place, you must make the report to OSHA within the following time period after the fatality, in-patient hospitalization, amputation, or loss of an eye is reported to you or to any of your agent(s): Eight (8) hours for a fatality, and twenty-four (24) hours for an in-patient hospitalization, an amputation, or a loss of an eye.",
+        "If you do not learn right away that the reportable fatality, in-patient hospitalization, amputation, or loss of an eye was the result of a work-related incident, you must make the report to OSHA within the following time period after you or any of your agent(s) learn that the reportable fatality, in-patient hospitalization, amputation, or loss of an eye was the result of a work-related incident: Eight (8) hours for a fatality, and twenty-four (24) hours for an in-patient hospitalization, an amputation, or a loss of an eye."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2421.48,
+      "status": "ok"
+    },
+    {
+      "index": 2,
+      "split": "in_scope",
+      "question": "Can I just leave a voicemail, send an email, or fax the local OSHA Area Office to report a severe injury if the office is closed?",
+      "expected_citation": "29 CFR 1904.39(b)(1)",
+      "acceptable_citations": [
+        "29 CFR 1904.39(b)(1)"
+      ],
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(1)",
+        "29 CFR 1904.39(a)(3)(i)",
+        "29 CFR 1904.39(b)(5)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(4)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "No, if the Area Office is closed, you must not report by leaving a message on an answering machine, faxing, or sending an email; instead, you must report using either the 800 number or the reporting application located on OSHA's public Web site at www.osha.gov as specified in 29 CFR 1904.39(b)(1).",
+      "returned_citations": [
+        "29 CFR 1904.39(b)(1)"
+      ],
+      "returned_quotes": [
+        "No, if the Area Office is closed, you must report the fatality, in-patient hospitalization, amputation, or loss of an eye using either the 800 number or the reporting application located on OSHA's public Web site at www.osha.gov."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1244.85,
+      "status": "ok"
+    },
+    {
+      "index": 3,
+      "split": "in_scope",
+      "question": "Do we have to report an employee's hospitalization to OSHA if they were injured in a car crash on a public highway outside of a construction work zone?",
+      "expected_citation": "29 CFR 1904.39(b)(3)",
+      "acceptable_citations": [
+        "29 CFR 1904.39(b)(3)"
+      ],
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(3)",
+        "29 CFR 1904.39(b)(4)",
+        "29 CFR 1904.39(b)(10)",
+        "29 CFR 1904.39(a)(2)",
+        "29 CFR 1904.39(b)(1)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "According to 29 CFR 1904.39(b)(3), if the motor vehicle accident occurred on a public street or highway, but not in a construction work zone, you do not have to report the fatality, in-patient hospitalization, amputation, or loss of an eye to OSHA. However, the event must still be recorded on your OSHA injury and illness records if you are required to keep them.",
+      "returned_citations": [
+        "29 CFR 1904.39(b)(3)"
+      ],
+      "returned_quotes": [
+        "If the motor vehicle accident occurred on a public street or highway, but not in a construction work zone, you do not have to report the fatality, in-patient hospitalization, amputation, or loss of an eye to OSHA."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 6431.49,
+      "status": "ok"
+    },
+    {
+      "index": 4,
+      "split": "in_scope",
+      "question": "If a worker is admitted to the hospital solely for observation or diagnostic tests after an incident, does that need to be reported to OSHA?",
+      "expected_citation": "29 CFR 1904.39(b)(10)",
+      "acceptable_citations": [
+        "29 CFR 1904.39(b)(10)"
+      ],
+      "expected_section": "1904.39",
+      "retrieved_citations": [
+        "29 CFR 1904.39(b)(10)",
+        "29 CFR 1904.39(b)(6)",
+        "29 CFR 1904.39(b)(9)",
+        "29 CFR 1904.39(b)(8)",
+        "29 CFR 1904.39(b)(7)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "No, you do not have to report an in-patient hospitalization that involves only observation or diagnostic testing as specified in 29 CFR 1904.39(b)(10).",
+      "returned_citations": [
+        "29 CFR 1904.39(b)(10)"
+      ],
+      "returned_quotes": [
+        "No, you do not have to report an in-patient hospitalization that involves only observation or diagnostic testing. You must only report to OSHA each in-patient hospitalization that involves care or treatment."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1227.93,
+      "status": "ok"
+    },
+    {
+      "index": 5,
+      "split": "in_scope",
+      "question": "If a worker reinjures an old condition on the job, does it have to be a new case for us to be required to record it?",
+      "expected_citation": "29 CFR 1904.6(b)(2)",
+      "acceptable_citations": [
+        "29 CFR 1904.6(b)(2)"
+      ],
+      "expected_section": "1904.6",
+      "retrieved_citations": [
+        "29 CFR 1904.6(b)(3)",
+        "29 CFR 1904.6(a)",
+        "29 CFR 1904.6(b)(2)",
+        "29 CFR 1904.7(b)(4)(v)",
+        "29 CFR 1904.7(b)(4)(x)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "Yes. When an employee experiences the signs or symptoms of an injury or illness as a result of an event or exposure in the workplace, such as an episode of occupational asthma, you must treat the episode as a new case because the episode or recurrence was caused by an event or exposure in the workplace (29 CFR 1904.6(b)(2)).",
+      "returned_citations": [
+        "29 CFR 1904.6(b)(2)"
+      ],
+      "returned_quotes": [
+        "When an employee experiences the signs or symptoms of an injury or illness as a result of an event or exposure in the workplace, such as an episode of occupational asthma, must I treat the episode as a new case? Yes, because the episode or recurrence was caused by an event or exposure in the workplace, the incident must be treated as a new case."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2266.32,
+      "status": "ok"
+    },
+    {
+      "index": 6,
+      "split": "in_scope",
+      "question": "Besides standard injury rules, what specific types of workplace cases have additional recording criteria?",
+      "expected_citation": "29 CFR 1904.4(b)(1)(iv)",
+      "acceptable_citations": [
+        "29 CFR 1904.4(b)(1)(iv)"
+      ],
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.4(b)(1)(iv)",
+        "29 CFR 1904.7(b)(1)",
+        "29 CFR 1904.46(3)",
+        "29 CFR 1904.7(b)(2)",
+        "29 CFR 1904.4(a)(3)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "According to 29 CFR 1904.4(b)(1)(iv), the specific types of cases that have additional recording criteria are needlestick and sharps injury cases, tuberculosis cases, hearing loss cases, medical removal cases, and musculoskeletal disorder cases.",
+      "returned_citations": [
+        "29 CFR 1904.4(b)(1)(iv)"
+      ],
+      "returned_quotes": [
+        "(iv) Additional criteria. (Needlestick and sharps injury cases, tuberculosis cases, hearing loss cases, medical removal cases, and musculoskeletal disorder cases). See §§ 1904.8 through 1904.12."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1277.46,
+      "status": "ok"
+    },
+    {
+      "index": 7,
+      "split": "in_scope",
+      "question": "What tool or guide is provided to help determine the steps for deciding whether a specific workplace injury or illness is recordable?",
+      "expected_citation": "29 CFR 1904.4(b)(2)",
+      "acceptable_citations": [
+        "29 CFR 1904.4(b)(2)"
+      ],
+      "expected_section": "1904.4",
+      "retrieved_citations": [
+        "29 CFR 1904.4(b)(2)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.29(b)(7)",
+        "29 CFR 1904.7(b)(4)(iv)",
+        "29 CFR 1904.29(b)(3)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "To help determine whether a particular injury or illness is recordable, you can use the decision tree for recording work-related injuries and illnesses as specified in 29 CFR 1904.4(b)(2).",
+      "returned_citations": [
+        "29 CFR 1904.4(b)(2)"
+      ],
+      "returned_quotes": [
+        "(2) How do I decide whether a particular injury or illness is recordable? The decision tree for recording work-related injuries and illnesses below shows the steps involved in making this determination."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 1051.82,
+      "status": "ok"
+    },
+    {
+      "index": 8,
+      "split": "in_scope",
+      "question": "Does the definition of a work environment cover only our physical building, or does it also include off-site locations and work equipment?",
+      "expected_citation": "29 CFR 1904.5(b)(1)",
+      "acceptable_citations": [
+        "29 CFR 1904.5(b)(1)"
+      ],
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(1)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(3)",
+        "29 CFR 1904.46(2)",
+        "29 CFR 1904.5(a)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "According to 29 CFR 1904.5(b)(1), OSHA defines the work environment as \"the establishment and other locations where one or more employees are working or are present as a condition of their employment.\" Furthermore, \"[t]he work environment includes not only physical locations, but also the equipment or materials used by the employee during the course of his or her work\" (29 CFR 1904.5(b)(1)).",
+      "returned_citations": [
+        "29 CFR 1904.5(b)(1)"
+      ],
+      "returned_quotes": [
+        "OSHA defines the work environment as “the establishment and other locations where one or more employees are working or are present as a condition of their employment. The work environment includes not only physical locations, but also the equipment or materials used by the employee during the course of his or her work.”"
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 4186.5,
+      "status": "ok"
+    },
+    {
+      "index": 9,
+      "split": "in_scope",
+      "question": "When an employee is traveling for business, under what condition is an injury or illness considered work-related?",
+      "expected_citation": "29 CFR 1904.5(b)(6)",
+      "acceptable_citations": [
+        "29 CFR 1904.5(b)(6)"
+      ],
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(6)",
+        "29 CFR 1904.5(b)(7)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(5)",
+        "29 CFR 1904.5(a)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "According to 29 CFR 1904.5(b)(6), injuries and illnesses that occur while an employee is on travel status are considered work-related if, at the time of the injury or illness, the employee was engaged in work activities \"in the interest of the employer.\" Examples include travel to and from customer contacts, conducting job tasks, and entertaining or being entertained to transact, discuss, or promote business (such work-related entertainment includes only entertainment activities being engaged in at the direction of the employer).",
+      "returned_citations": [
+        "29 CFR 1904.5(b)(6)"
+      ],
+      "returned_quotes": [
+        "Injuries and illnesses that occur while an employee is on travel status are work-related if, at the time of the injury or illness, the employee was engaged in work activities “in the interest of the employer.” Examples of such activities include travel to and from customer contacts, conducting job tasks, and entertaining or being entertained to transact, discuss, or promote business (work-related entertainment includes only entertainment activities being engaged in at the direction of the employer)."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 1.0,
+      "latency_ms": 2732.94,
+      "status": "ok"
+    },
+    {
+      "index": 10,
+      "split": "in_scope",
+      "question": "If a remote employee trips over their family dog at home while rushing to answer a work phone call, is that injury considered work-related?",
+      "expected_citation": "29 CFR 1904.5(b)(7)",
+      "acceptable_citations": [
+        "29 CFR 1904.5(b)(7)"
+      ],
+      "expected_section": "1904.5",
+      "retrieved_citations": [
+        "29 CFR 1904.5(b)(7)",
+        "29 CFR 1904.5(b)(6)",
+        "29 CFR 1904.46(3)",
+        "29 CFR 1904.5(b)(2)",
+        "29 CFR 1904.5(b)(5)"
+      ],
+      "recall_at_5": true,
+      "is_answered": true,
+      "refusal_reason": null,
+      "answer": "No, according to 29 CFR 1904.5(b)(7), if an employee is injured because he or she trips on the family dog while rushing to answer a work phone call, the case is not considered work-related.",
+      "returned_citations": [
+        "29 CFR 1904.5(b)(7)"
+      ],
+      "returned_quotes": [
+        "If an employee is injured because he or she trips on the family dog while rushing to answer a work phone call, the case is not considered work-related."
+      ],
+      "exact_citation_match": true,
+      "strict_citation_match": true,
+      "lenient_citation_match": true,
+      "section_match": true,
+      "keyword_coverage": 0.75,
+      "latency_ms": 1148.76,
+      "status": "ok"
+    }
+  ],
+  "out_of_scope_results": [],
+  "failures": []
+}
