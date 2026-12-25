@@ -135,6 +135,87 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
     return dot / (norm_a * norm_b)
 
 
+def _parent_citation(citation: str) -> str | None:
+    """Return the parent citation by stripping the final parenthetical segment.
+
+    Examples:
+        '29 CFR 1910.147(c)(4)(i)' -> '29 CFR 1910.147(c)(4)'
+        '29 CFR 1910.147(c)'       -> '29 CFR 1910.147'
+        '29 CFR 1910.147'          -> None
+    """
+    c = citation.strip()
+    if not c.endswith(")"):
+        return None
+    idx = c.rfind("(")
+    if idx == -1:
+        return None
+    parent = c[:idx].strip()
+    return parent or None
+
+
+def expand_context(
+    chunks: list[dict],
+    all_chunks: list[dict],
+    max_chunks: int = 12,
+) -> list[dict]:
+    """Expand retrieved chunks with parent, sibling, and child chunks.
+
+    Never expands an empty retrieval. Original hits are kept first in order,
+    duplicates (by citation) are skipped, and output is capped at max_chunks.
+    """
+    if not chunks or max_chunks <= 0:
+        return []
+
+    by_citation: dict[str, dict] = {}
+    children_by_parent: dict[str, list[dict]] = {}
+    for ch in all_chunks:
+        cit = str(ch.get("citation", "")).strip()
+        if not cit:
+            continue
+        by_citation.setdefault(cit, ch)
+        parent = _parent_citation(cit)
+        if parent is not None:
+            children_by_parent.setdefault(parent, []).append(ch)
+
+    expanded: list[dict] = []
+    seen: set[str] = set()
+
+    def _add(ch: dict) -> bool:
+        if len(expanded) >= max_chunks:
+            return False
+        cit = str(ch.get("citation", "")).strip()
+        if not cit or cit in seen:
+            return True
+        seen.add(cit)
+        expanded.append(ch)
+        return len(expanded) < max_chunks
+
+    # 1. Original hits first
+    for ch in chunks:
+        if not _add(ch):
+            return expanded
+
+    # 2. For each retrieved chunk: parent, siblings (same parent), and children if text ends with ":"
+    for ch in chunks:
+        cit = str(ch.get("citation", "")).strip()
+        parent_cit = _parent_citation(cit)
+
+        if parent_cit is not None:
+            parent_chunk = by_citation.get(parent_cit)
+            if parent_chunk is not None and not _add(parent_chunk):
+                return expanded
+            for sibling in children_by_parent.get(parent_cit, []):
+                if not _add(sibling):
+                    return expanded
+
+        if str(ch.get("text", "")).rstrip().endswith(":"):
+            for child in children_by_parent.get(cit, []):
+                if not _add(child):
+                    return expanded
+
+    return expanded
+
+
 class HybridRetriever:
     def __init__(
         self,

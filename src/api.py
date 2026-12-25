@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 from src.config import GENERATION_MODEL, TOP_K
 from src.generator import ComplianceGenerator, ComplianceResponse
-from src.retriever import HybridRetriever
+from src.retriever import HybridRetriever, expand_context
 
 app = FastAPI(
     title="SafetyGuard OSHA Compliance RAG API",
@@ -40,7 +40,8 @@ def query_compliance(req: QueryRequest) -> QueryAPIResponse:
     start = time.perf_counter()
     try:
         chunks = retriever.retrieve(req.question, top_k=req.top_k)
-        result = generator.generate(req.question, chunks)
+        expanded_chunks = expand_context(chunks, retriever.chunks)
+        result = generator.generate(req.question, expanded_chunks)
     except Exception as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 

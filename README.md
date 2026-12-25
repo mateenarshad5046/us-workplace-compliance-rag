@@ -136,20 +136,21 @@ Retrieval settings live in `src/config.py`: `TOP_K`, `MIN_COSINE_SCORE` (0.67) a
 
 ---
 
-## 7. Evaluation (8 Dec 2026)
-
-**Method:** A self-built test set of **50 in-scope** questions (each with an expected CFR paragraph and keywords, validated against the indexed text) and **25 out-of-scope** questions (15 near-domain OSHA topics that are not indexed, plus 10 unrelated). One expected label (the reinjury question) was corrected after reviewing the failures.
+## 7. Evaluation (25 Dec 2026)
+Self-built test set: 76 in-scope questions (about 21 of the 33 indexed sections) and 25
+out-of-scope questions. Earlier 50-question run (8 Dec): recall 96%, strict citation 94%.
 
 | Metric | Result |
 | :--- | :--- |
-| Retrieval recall@5 | **96%** (48/50) |
-| Citation accuracy, strict (exact paragraph) | **94%** (47/50) |
-| Citation accuracy, lenient (parent or child paragraph also accepted) | **96%** (48/50) |
-| Out-of-scope refusal | **100%** (25/25): 23 blocked at retrieval, 2 refused by the model |
-| In-scope false refusals | **4%** (2/50) |
-| Latency p50 / p95 | 2.4 s / 7.6 s |
+| Retrieval recall@5 | 93.4% (71/76) |
+| Citation accuracy (strict = lenient) | 93.4% (71/76) |
+| Accuracy when the right paragraph was retrieved | 100% (71/71) |
+| Out-of-scope refusal | 100% (25/25): 23 blocked at retrieval, 2 refused by the model |
+| In-scope false refusals | 6.6% (5/76), all where the expected paragraph was not retrieved |
+| Latency p50 / p95 | 2.6 s / 8.2 s |
 
-**Run-to-run variation:** Across three full runs with this configuration, strict accuracy ranged from 92% to 94% and in-scope false refusals from 2% to 6%, because LLM output varies between runs. The table shows the latest run.
+No wrong-citation answers were produced in this run. Remaining misses are sub-paragraphs
+whose parent or sibling was retrieved instead. Raw results: docs/eval_results_2026-12-25.json
 
 **Reproduce:**
 ```bash

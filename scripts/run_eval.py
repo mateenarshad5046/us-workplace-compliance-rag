@@ -31,7 +31,7 @@ def _ipv4_getaddrinfo(*args, **kwargs):
 
 socket.getaddrinfo = _ipv4_getaddrinfo
 
-from src.retriever import HybridRetriever  # noqa: E402
+from src.retriever import HybridRetriever, expand_context  # noqa: E402
 
 IN_SCOPE_PATH = ROOT_DIR / "tests" / "data" / "in_scope.json"
 OUT_OF_SCOPE_PATH = ROOT_DIR / "tests" / "data" / "out_of_scope.json"
@@ -128,6 +128,8 @@ def finalize_and_report(
 ) -> None:
     in_scope_retrieved = [r for r in in_scope_results if "recall_at_5" in r]
     recall_hits = sum(1 for r in in_scope_retrieved if r["recall_at_5"])
+    in_scope_context = [r for r in in_scope_results if "recall_at_context" in r]
+    recall_context_hits = sum(1 for r in in_scope_context if r["recall_at_context"])
 
     in_scope_llm_ok = [r for r in in_scope_results if r["status"] == "ok"]
     strict_hits = sum(1 for r in in_scope_llm_ok if r["strict_citation_match"])
@@ -151,6 +153,10 @@ def finalize_and_report(
 
     summary_rows: list[tuple[str, str]] = [
         ("Retrieval recall@5", fmt_pct(recall_hits, len(in_scope_retrieved))),
+        (
+            "Retrieval recall@context",
+            fmt_pct(recall_context_hits, len(in_scope_context)),
+        ),
         (
             "STRICT citation accuracy",
             "N/A (--skip-llm)"
@@ -209,6 +215,11 @@ def finalize_and_report(
             "retrieval_recall_at_5": (
                 round(recall_hits / len(in_scope_retrieved), 4)
                 if in_scope_retrieved
+                else None
+            ),
+            "retrieval_recall_at_context": (
+                round(recall_context_hits / len(in_scope_context), 4)
+                if in_scope_context
                 else None
             ),
             "exact_citation_accuracy": (
@@ -354,6 +365,9 @@ def main() -> None:
 
             retrieved_citations = [c.get("citation", "") for c in chunks]
             recall_at_5 = expected_citation in retrieved_citations
+            expanded_chunks = expand_context(chunks, retriever.chunks)
+            expanded_citations = [c.get("citation", "") for c in expanded_chunks]
+            recall_at_context = expected_citation in expanded_citations
 
             if args.skip_llm:
                 rec = {
@@ -364,7 +378,9 @@ def main() -> None:
                     "acceptable_citations": acceptable_citations,
                     "expected_section": expected_section,
                     "retrieved_citations": retrieved_citations,
+                    "expanded_citations": expanded_citations,
                     "recall_at_5": recall_at_5,
+                    "recall_at_context": recall_at_context,
                     "status": "skipped_llm",
                 }
                 in_scope_results.append(rec)
@@ -382,7 +398,7 @@ def main() -> None:
                         }
                     )
                 print(
-                    f"[in_scope {idx + 1}/{total_in}] recall@5={recall_at_5}",
+                    f"[in_scope {idx + 1}/{total_in}] recall@5={recall_at_5} recall@context={recall_at_context}",
                     flush=True,
                 )
                 continue
@@ -393,7 +409,7 @@ def main() -> None:
 
             t0 = time.perf_counter()
             try:
-                response = generator.generate(question, chunks)  # type: ignore[union-attr]
+                response = generator.generate(question, expanded_chunks)  # type: ignore[union-attr]
                 latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
             except Exception as exc:
                 latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
@@ -409,7 +425,9 @@ def main() -> None:
                     "acceptable_citations": acceptable_citations,
                     "expected_section": expected_section,
                     "retrieved_citations": retrieved_citations,
+                    "expanded_citations": expanded_citations,
                     "recall_at_5": recall_at_5,
+                    "recall_at_context": recall_at_context,
                     "latency_ms": latency_ms,
                     "status": "error",
                     "error": str(exc),
@@ -476,7 +494,9 @@ def main() -> None:
                 "acceptable_citations": acceptable_citations,
                 "expected_section": expected_section,
                 "retrieved_citations": retrieved_citations,
+                "expanded_citations": expanded_citations,
                 "recall_at_5": recall_at_5,
+                "recall_at_context": recall_at_context,
                 "is_answered": is_answered,
                 "refusal_reason": refusal_reason,
                 "answer": answer_text,
@@ -569,6 +589,7 @@ def main() -> None:
                 )
                 continue
 
+            expanded_chunks = expand_context(chunks, retriever.chunks)
             retrieved_citations = [c.get("citation", "") for c in chunks]
 
             if len(chunks) == 0:
@@ -612,7 +633,7 @@ def main() -> None:
 
             t0 = time.perf_counter()
             try:
-                response = generator.generate(question, chunks)  # type: ignore[union-attr]
+                response = generator.generate(question, expanded_chunks)  # type: ignore[union-attr]
                 latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
             except Exception as exc:
                 latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
