@@ -136,21 +136,24 @@ Retrieval settings live in `src/config.py`: `TOP_K`, `MIN_COSINE_SCORE` (0.67) a
 
 ---
 
-## 7. Evaluation (25 Dec 2026)
-Self-built test set: 76 in-scope questions (about 21 of the 33 indexed sections) and 25
-out-of-scope questions. Earlier 50-question run (8 Dec): recall 96%, strict citation 94%.
+## 7. Evaluation (26 Dec 2026)
+Self-built test set: 76 in-scope questions (about 21 of 33 indexed sections) and 25
+out-of-scope questions. Context expansion (adding parent and sibling paragraphs) was added
+after reviewing earlier failures on this same set, so the gain is likely optimistic.
 
-| Metric | Result |
-| :--- | :--- |
-| Retrieval recall@5 | 93.4% (71/76) |
-| Citation accuracy (strict = lenient) | 93.4% (71/76) |
-| Accuracy when the right paragraph was retrieved | 100% (71/71) |
-| Out-of-scope refusal | 100% (25/25): 23 blocked at retrieval, 2 refused by the model |
-| In-scope false refusals | 6.6% (5/76), all where the expected paragraph was not retrieved |
-| Latency p50 / p95 | 2.6 s / 8.2 s |
+| Metric | Before expansion (25 Dec) | After (26 Dec) |
+| :--- | :--- | :--- |
+| Retrieval recall@5 | 93.4% (71/76) | 93.4% |
+| Recall@context | n/a | 96.1% (73/76) |
+| Citation accuracy (strict = lenient) | 93.4% | 96.1% (73/76) |
+| In-scope false refusals | 6.6% (5/76) | 2.6% (2/76) |
+| Wrong-paragraph answers | 0 | 1 (1904.41: cited a paragraph that points to the due date) |
+| Out-of-scope refusal | 100% (25/25) | 100% (25/25) |
+| Latency p50 / p95 | 2.6 s / 8.2 s | 2.6 s / 5.7 s |
 
-No wrong-citation answers were produced in this run. Remaining misses are sub-paragraphs
-whose parent or sibling was retrieved instead. Raw results: docs/eval_results_2026-12-25.json
+Known failures: (1) two sub-paragraphs (1910.147(e)(3)(i), 1910.178(l)(2)(i)(A)) are still
+not retrieved, so the system refuses; (2) answers that cite a paragraph which only
+cross-references the paragraph containing the fact. Raw results: docs/eval_results_2026-12-26.json
 
 **Reproduce:**
 ```bash
