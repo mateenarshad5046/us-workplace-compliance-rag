@@ -97,7 +97,26 @@ python -m uvicorn src.api:app --reload --port 8000
 
 Never commit your `.env` file.
 
+## Run with Docker
+Requires Docker and a `.env` file with your `GEMINI_API_KEY`. Build the embeddings first
+(`python -m src.retriever --index`), because the image never contains them.
+
+    docker compose up --build
+
+Then check it:
+
+    Invoke-RestMethod http://localhost:8000/health
+    Invoke-RestMethod -Method Post -Uri http://localhost:8000/query -ContentType "application/json" -Body '{"question":"Within how many hours must an employer report a work-related fatality to OSHA?"}'
+
+The image contains only `src/` and the chunks file. `.env` and the embeddings file are never
+in the image. On every push, GitHub Actions builds the image, checks that it has no secrets
+or embeddings, starts it with a fake key and checks `/health`.
+
+
+
 ---
+
+
 
 ## 5. API Usage
 
@@ -202,4 +221,6 @@ docs/              evaluation results
 - [x] **Phase 2, Data pipeline:** eCFR ingestion and paragraph-level chunking with exact citations.
 - [x] **Phase 3, Retrieval and API:** hybrid search, citation verification, refusal logic, FastAPI endpoints.
 - [x] **Phase 4, Evaluation:** 50 + 25 question evaluation with reproducible scripts (Section 7).
-- [ ] **Next:** parent-paragraph context expansion, Docker image and Railway deployment, simple web UI, API authentication and rate limiting.
+- [x] **Next:** parent-paragraph context expansion, Docker image and Railway deployment, simple web UI, API authentication and rate limiting.
+![CI](https://github.com/mateenarshad5046/us-workplace-compliance-rag/actions/workflows/ci.yml/badge.svg)
+![Docker image](https://github.com/mateenarshad5046/us-workplace-compliance-rag/actions/workflows/docker.yml/badge.svg)
