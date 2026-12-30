@@ -1,0 +1,15 @@
+.env
+.git
+.gitignore
+.github
+venv
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+tests
+scripts
+docs
+data/cache
+data/raw
+data/processed/osha_embeddings.json

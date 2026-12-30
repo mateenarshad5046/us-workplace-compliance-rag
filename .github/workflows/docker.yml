@@ -1,0 +1,52 @@
+name: Docker image
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required data file is in the repo
+        run: test -f data/processed/osha_chunks.jsonl
+
+      - name: Build image
+        run: docker build -t safetyguard-api .
+
+      - name: Check the image has no secrets or embeddings
+        run: |
+          docker run --rm --entrypoint sh safetyguard-api -c \
+            "test ! -e /app/.env && test ! -e /app/data/processed/osha_embeddings.json && echo 'image is clean'"
+
+      - name: Start container with a FAKE key
+        run: |
+          docker run -d --name safetyguard -p 8000:8000 \
+            -e GEMINI_API_KEY=ci-dummy-key safetyguard-api
+
+      - name: Wait for /health
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:8000/health > health.json; then
+              echo "Service is up"; cat health.json; exit 0
+            fi
+            sleep 3
+          done
+          echo "Service did not start. Container logs:"
+          docker logs safetyguard
+          exit 1
+
+      - name: Check /health content
+        run: |
+          python3 -c "import json; d=json.load(open('health.json')); assert d['status']=='ok', d; assert d['indexed_chunks']>0, d; print('health ok, chunks:', d['indexed_chunks'])"
+
+      - name: Show logs and clean up
+        if: always()
+        run: |
+          docker logs safetyguard || true
+          docker rm -f safetyguard || true
