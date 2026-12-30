@@ -16,6 +16,7 @@ from src.config import (
     MIN_COSINE_SCORE,
     TOP_K,
 )
+from src.embeddings_store import load_embeddings
 
 # Preserves CFR numbers like 1910.147 or 1904.39 as single tokens
 TOKEN_RE = re.compile(r"\b\d+(?:\.\d+)+\b|\b[a-z0-9]{2,}\b")
@@ -233,13 +234,13 @@ class HybridRetriever:
             if line.strip()
         ]
         self.bm25 = BM25Index([tokenize(c["text"]) for c in self.chunks])
-        self.embeddings: list[list[float]] | None = None
         self.embeddings_path = embeddings_path
-
-        if self.embeddings_path.exists():
-            loaded = json.loads(self.embeddings_path.read_text(encoding="utf-8"))
-            if len(loaded) == len(self.chunks):
-                self.embeddings = loaded
+        self.embeddings = load_embeddings(
+            chunks_path,
+            embeddings_path,
+            embeddings_path.with_suffix(".npy"),
+            embeddings_path.with_name(embeddings_path.stem + ".meta.json"),
+        )
 
     def _has_valid_api_key(self) -> bool:
         return bool(GEMINI_API_KEY) and not GEMINI_API_KEY.startswith("your_")
@@ -301,6 +302,7 @@ class HybridRetriever:
 
         self.embeddings = vectors
         print(f"Done. Saved all {len(vectors)} embeddings to {self.embeddings_path}")
+        print("Now run: python scripts/convert_embeddings.py")
 
     def _embed_query(self, query: str) -> list[float]:
         from datetime import datetime, timezone
