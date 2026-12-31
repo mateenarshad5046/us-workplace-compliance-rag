@@ -13,16 +13,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check required data file is in the repo
-        run: test -f data/processed/osha_chunks.jsonl
+      - name: Check required data files are in the repo
+        run: |
+          test -f data/processed/osha_chunks.jsonl
+          test -f data/processed/osha_embeddings.npy
+          test -f data/processed/osha_embeddings.meta.json
 
       - name: Build image
         run: docker build -t safetyguard-api .
 
-      - name: Check the image has no secrets or embeddings
+      - name: Check the image has no secrets and no big JSON embeddings
         run: |
           docker run --rm --entrypoint sh safetyguard-api -c \
-            "test ! -e /app/.env && test ! -e /app/data/processed/osha_embeddings.json && echo 'image is clean'"
+            "test ! -e /app/.env && test ! -e /app/data/processed/osha_embeddings.json && test -e /app/data/processed/osha_embeddings.npy && echo 'image is clean'"
 
       - name: Start container with a FAKE key
         run: |
@@ -43,7 +46,7 @@ jobs:
 
       - name: Check /health content
         run: |
-          python3 -c "import json; d=json.load(open('health.json')); assert d['status']=='ok', d; assert d['indexed_chunks']>0, d; print('health ok, chunks:', d['indexed_chunks'])"
+          python3 -c "import json; d=json.load(open('health.json')); assert d['status']=='ok', d; assert d['indexed_chunks']>0, d; assert d['dense_index_loaded'] is True, d; print('health ok, chunks:', d['indexed_chunks'])"
 
       - name: Show logs and clean up
         if: always()

@@ -15,9 +15,12 @@ RUN useradd --create-home --uid 10001 app \
     && mkdir -p /app/data/processed /app/data/cache \
     && chown -R app:app /app
 
-# Copy ONLY the code and the chunk file. No .env, no embeddings, no tests.
+# Copy ONLY the code, the chunks and the compact embeddings. No .env, no big JSON, no tests.
 COPY --chown=app:app src/ ./src/
 COPY --chown=app:app data/processed/osha_chunks.jsonl ./data/processed/osha_chunks.jsonl
+# Compact embeddings (about 9 MB) and their fingerprint file. The big JSON is never copied.
+COPY --chown=app:app data/processed/osha_embeddings.npy ./data/processed/osha_embeddings.npy
+COPY --chown=app:app data/processed/osha_embeddings.meta.json ./data/processed/osha_embeddings.meta.json
 
 USER app
 EXPOSE 8000
